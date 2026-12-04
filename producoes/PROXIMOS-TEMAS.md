@@ -56,3 +56,6 @@ Novos vídeos da lista de 14/11 (ainda não feitos):
 
 ## Voyager 1 a 1 dia-luz (entregue 25/11/2026)
 - Short 1:08, espaço, notícia da semana (18/11). Drive: 1KOwo8R-bDkewbgKB4e6yaRuOV63XcZZ7. 1º vídeo com os upgrades v3.1 (brilho 3D, abertura nova, expressões do mascote).
+
+## E se a água sumisse? (roteiro v1 em 04/12/2026)
+- Pedido do público; ao publicar, responder no comentário original com o link (sem citar nome).
