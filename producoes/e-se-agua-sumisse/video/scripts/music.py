@@ -70,8 +70,8 @@ OUTRO = max(2.6, 0.6 + _VO["cta"]["seconds"] + 0.6) if "cta" in _VO else 2.6
 PALETTE = "natureza"
 VARIANT = ROOT.parent.name  # slug da produção
 n_sc = len(S)
-INTENTS = (["calm"] + ["curious"] * max(0, n_sc - 3) + ["build"] + ["reveal"])[-n_sc:] if n_sc > 1 else ["calm"]
-HITS: list[float] = []  # ex.: [word("s3", 12), word("s12", 2)]
+INTENTS = ["curious", "build", "tense", "tense", "calm", "tense", "resolve"]
+HITS: list[float] = [word("s1", 18), word("s2", 29), word("s5", 24)]
 
 mix = fm.render(S, INTENTS, DUR, PALETTE, hits=HITS, outro=OUTRO, variant=VARIANT)
 OUT.parent.mkdir(parents=True, exist_ok=True)

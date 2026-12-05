@@ -1,39 +1,53 @@
 import { useCurrentFrame } from "remotion";
-import { isVisible, track } from "../data/scenes";
-import { MATTE, PALETTE } from "../theme";
-import { pulse } from "../utils/animation";
-import { BrandPedestal } from "./BrandPedestal";
+import { track } from "../data/scenes";
+import { clamp } from "../utils/animation";
+import { AlgaeDrop, Cloud, DryGlobe, MarsGlobe, OceanSection } from "./Agua";
+import { Person } from "./Person";
+import { Stars } from "./SpaceScene";
 
-// O cenário persistente: o MESMO modelo do começo ao fim. Cada objeto lê seu estado das trilhas
-// de animação (track) no frame GLOBAL, então nada "pula" de lugar entre cortes — só a câmera se move.
-// Substitua este exemplo (bloco + objeto) pelo sistema do tema: corte transversal, vista explodida,
-// transparência... Para técnicas de diorama, veja references/diorama-3d.md.
+// Três cenários no mesmo lugar, trocados pelas trilhas set.*:
+//  GLOBO   — a Terra (molhada → seca → Marte), com Marte entrando ao lado no fim.
+//  DIORAMA — o oceano em corte que esvazia; nuvens e Sol por cima; a pessoa no fundo seco.
+//  ALGAS   — a lupa com as algas microscópicas.
+
+/** Sol do diorama: arco de leste a oeste; abaixo do horizonte = noite. phase 0..1 por ciclo. */
+const DioSun: React.FC<{ t: number }> = ({ t }) => {
+  if (t <= 0.001) return null;
+  const ph = t % 1;
+  const a = ph * Math.PI * 2; // 0 = nascendo (leste), 0.25 = meio-dia, 0.5 = pondo
+  const x = -Math.cos(a) * 9, y = Math.sin(a) * 6 + 1;
+  return (
+    <group position={[x, y, -3]}>
+      <mesh><sphereGeometry args={[0.6, 24, 16]} /><meshBasicMaterial color="#fff2c0" toneMapped={false} /></mesh>
+      <pointLight intensity={y > 0 ? 40 : 0} distance={30} color="#ffd9a0" />
+    </group>
+  );
+};
 
 export const World: React.FC = () => {
-  const frame = useCurrentFrame();
-  const scale = track("subject.scale", frame);
-  const glow = track("subject.glow", frame);
+  const f = useCurrentFrame();
+  const globe = track("set.globe", f) > 0.5, dio = track("set.dio", f) > 0.5, alg = track("set.algae", f) > 0.5;
+  const marsIn = track("mars.in", f);
   return (
     <group>
-      {isVisible("terrain", frame) ? (
+      {globe || alg ? <Stars count={1200} radius={240} frame={f} /> : null}
+      {globe ? (
         <group>
-          <mesh position={[0, -1, 0]} receiveShadow castShadow>
-            <boxGeometry args={[6, 2, 4]} />
-            <meshStandardMaterial {...MATTE} color={PALETTE.groundSide} />
-          </mesh>
-          <mesh position={[0, 0.025, 0]} receiveShadow>
-            <boxGeometry args={[6, 0.05, 4]} />
-            <meshStandardMaterial {...MATTE} color={PALETTE.ground} />
-          </mesh>
-          <BrandPedestal width={6} depth={4} y={-2} />
+          <DryGlobe f={f} dry={track("globe.dry", f)} mars={track("globe.mars", f)} clouds={track("globe.clouds", f, 1)} />
+          {marsIn > 0.01 ? <group position={[1.55, 0.35 - 0.4 * (1 - marsIn), -0.6]} scale={marsIn}><MarsGlobe f={f} r={0.53} /></group> : null}
         </group>
       ) : null}
-      {isVisible("subject", frame) && scale > 0.001 ? (
-        <mesh position={[0, 0.75, 0.5]} scale={scale} rotation={[0, frame * 0.01, 0]} castShadow>
-          <icosahedronGeometry args={[0.7, 0]} />
-          <meshStandardMaterial {...MATTE} color={PALETTE.subject} emissive={PALETTE.subject} emissiveIntensity={glow * (0.3 + 0.3 * pulse(frame, 20))} />
-        </mesh>
+      {dio ? (
+        <group>
+          <OceanSection f={f} level={track("sea.level", f, 1)} river={track("river", f, 1)} wilt={track("wilt", f)} />
+          {[[-4.5, 3.0, -0.8, 1], [0.5, 3.4, -1.2, 2], [4.2, 2.8, -0.6, 3]].map(([x, y, z, sd], i) => (
+            <group key={i} position={[x + Math.sin(f / 80 + i) * 0.3, y, z]} scale={1.2}><Cloud k={track("clouds", f, 1)} seed={sd} /></group>
+          ))}
+          <DioSun t={track("sun.t", f)} />
+          {track("person", f) > 0.5 ? <Person frame={f} position={[1.4, -2.42, 1.1]} rotY={0.4} scale={0.32} seed={4} /> : null}
+        </group>
       ) : null}
+      {alg ? <AlgaeDrop f={f} algae={clamp(track("algae", f, 1), 0, 1)} /> : null}
     </group>
   );
 };

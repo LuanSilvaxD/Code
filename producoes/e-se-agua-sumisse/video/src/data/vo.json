@@ -1,1 +1,975 @@
-{}
+{
+  "s1": {
+    "text": "E se toda a água dos mares, dos rios e das nuvens sumisse agora? O planeta azul ficaria marrom em um segundo.",
+    "seconds": 6.871,
+    "words": [
+      {
+        "text": "E",
+        "start": 0,
+        "end": 0.063
+      },
+      {
+        "text": "se",
+        "start": 0.075,
+        "end": 0.24
+      },
+      {
+        "text": "toda",
+        "start": 0.252,
+        "end": 0.523
+      },
+      {
+        "text": "a",
+        "start": 0.535,
+        "end": 0.57
+      },
+      {
+        "text": "água",
+        "start": 0.582,
+        "end": 0.841
+      },
+      {
+        "text": "dos",
+        "start": 0.853,
+        "end": 1.03
+      },
+      {
+        "text": "mares",
+        "start": 1.042,
+        "end": 1.478
+      },
+      {
+        "text": "dos",
+        "start": 1.69,
+        "end": 1.903
+      },
+      {
+        "text": "rios",
+        "start": 1.915,
+        "end": 2.115
+      },
+      {
+        "text": "e",
+        "start": 2.127,
+        "end": 2.221
+      },
+      {
+        "text": "das",
+        "start": 2.233,
+        "end": 2.433
+      },
+      {
+        "text": "nuvens",
+        "start": 2.445,
+        "end": 2.787
+      },
+      {
+        "text": "sumisse",
+        "start": 2.799,
+        "end": 3.165
+      },
+      {
+        "text": "agora",
+        "start": 3.176,
+        "end": 3.554
+      },
+      {
+        "text": "O",
+        "start": 4.364,
+        "end": 4.482
+      },
+      {
+        "text": "planeta",
+        "start": 4.494,
+        "end": 4.895
+      },
+      {
+        "text": "azul",
+        "start": 4.907,
+        "end": 5.178
+      },
+      {
+        "text": "ficaria",
+        "start": 5.19,
+        "end": 5.626
+      },
+      {
+        "text": "marrom",
+        "start": 5.638,
+        "end": 6.086
+      },
+      {
+        "text": "em",
+        "start": 6.098,
+        "end": 6.157
+      },
+      {
+        "text": "um",
+        "start": 6.169,
+        "end": 6.263
+      },
+      {
+        "text": "segundo",
+        "start": 6.275,
+        "end": 6.77
+      }
+    ]
+  },
+  "s2": {
+    "text": "O mar cobre setenta e um por cento da Terra. Sem ele, aparecem vales de quase quatro quilômetros de fundura. E a Fossa das Marianas vira um buraco de onze quilômetros.",
+    "seconds": 10.634,
+    "words": [
+      {
+        "text": "O",
+        "start": 0,
+        "end": 0.052
+      },
+      {
+        "text": "mar",
+        "start": 0.064,
+        "end": 0.276
+      },
+      {
+        "text": "cobre",
+        "start": 0.288,
+        "end": 0.559
+      },
+      {
+        "text": "setenta",
+        "start": 0.571,
+        "end": 1.019
+      },
+      {
+        "text": "e",
+        "start": 1.031,
+        "end": 1.055
+      },
+      {
+        "text": "um",
+        "start": 1.066,
+        "end": 1.196
+      },
+      {
+        "text": "por",
+        "start": 1.208,
+        "end": 1.349
+      },
+      {
+        "text": "cento",
+        "start": 1.361,
+        "end": 1.691
+      },
+      {
+        "text": "da",
+        "start": 1.703,
+        "end": 1.809
+      },
+      {
+        "text": "Terra",
+        "start": 1.821,
+        "end": 2.187
+      },
+      {
+        "text": "Sem",
+        "start": 2.998,
+        "end": 3.34
+      },
+      {
+        "text": "ele",
+        "start": 3.351,
+        "end": 3.564
+      },
+      {
+        "text": "aparecem",
+        "start": 3.752,
+        "end": 4.271
+      },
+      {
+        "text": "vales",
+        "start": 4.283,
+        "end": 4.601
+      },
+      {
+        "text": "de",
+        "start": 4.613,
+        "end": 4.731
+      },
+      {
+        "text": "quase",
+        "start": 4.743,
+        "end": 5.073
+      },
+      {
+        "text": "quatro",
+        "start": 5.085,
+        "end": 5.439
+      },
+      {
+        "text": "quilômetros",
+        "start": 5.45,
+        "end": 6.005
+      },
+      {
+        "text": "de",
+        "start": 6.016,
+        "end": 6.099
+      },
+      {
+        "text": "fundura",
+        "start": 6.111,
+        "end": 6.63
+      },
+      {
+        "text": "E",
+        "start": 7.443,
+        "end": 7.561
+      },
+      {
+        "text": "a",
+        "start": 7.573,
+        "end": 7.667
+      },
+      {
+        "text": "Fossa",
+        "start": 7.679,
+        "end": 8.009
+      },
+      {
+        "text": "das",
+        "start": 8.021,
+        "end": 8.163
+      },
+      {
+        "text": "Marianas",
+        "start": 8.174,
+        "end": 8.705
+      },
+      {
+        "text": "vira",
+        "start": 8.717,
+        "end": 8.906
+      },
+      {
+        "text": "um",
+        "start": 8.917,
+        "end": 8.965
+      },
+      {
+        "text": "buraco",
+        "start": 8.976,
+        "end": 9.401
+      },
+      {
+        "text": "de",
+        "start": 9.413,
+        "end": 9.554
+      },
+      {
+        "text": "onze",
+        "start": 9.566,
+        "end": 9.873
+      },
+      {
+        "text": "quilômetros",
+        "start": 9.884,
+        "end": 10.557
+      }
+    ]
+  },
+  "s3": {
+    "text": "O céu fica limpo pra sempre: sem nuvem e sem chuva. E sem o mar pra guardar o calor, o dia queima e a noite congela, como num deserto do tamanho do mundo.",
+    "seconds": 9.804,
+    "words": [
+      {
+        "text": "O",
+        "start": 0,
+        "end": 0.053
+      },
+      {
+        "text": "céu",
+        "start": 0.065,
+        "end": 0.324
+      },
+      {
+        "text": "fica",
+        "start": 0.336,
+        "end": 0.584
+      },
+      {
+        "text": "limpo",
+        "start": 0.596,
+        "end": 0.95
+      },
+      {
+        "text": "pra",
+        "start": 0.961,
+        "end": 1.115
+      },
+      {
+        "text": "sempre",
+        "start": 1.126,
+        "end": 1.563
+      },
+      {
+        "text": "sem",
+        "start": 1.822,
+        "end": 2.023
+      },
+      {
+        "text": "nuvem",
+        "start": 2.034,
+        "end": 2.424
+      },
+      {
+        "text": "e",
+        "start": 2.435,
+        "end": 2.471
+      },
+      {
+        "text": "sem",
+        "start": 2.483,
+        "end": 2.671
+      },
+      {
+        "text": "chuva",
+        "start": 2.683,
+        "end": 3.084
+      },
+      {
+        "text": "E",
+        "start": 3.895,
+        "end": 4.001
+      },
+      {
+        "text": "sem",
+        "start": 4.013,
+        "end": 4.26
+      },
+      {
+        "text": "o",
+        "start": 4.272,
+        "end": 4.319
+      },
+      {
+        "text": "mar",
+        "start": 4.331,
+        "end": 4.579
+      },
+      {
+        "text": "pra",
+        "start": 4.591,
+        "end": 4.756
+      },
+      {
+        "text": "guardar",
+        "start": 4.767,
+        "end": 5.133
+      },
+      {
+        "text": "o",
+        "start": 5.145,
+        "end": 5.18
+      },
+      {
+        "text": "calor",
+        "start": 5.192,
+        "end": 5.581
+      },
+      {
+        "text": "o",
+        "start": 5.935,
+        "end": 5.994
+      },
+      {
+        "text": "dia",
+        "start": 6.006,
+        "end": 6.206
+      },
+      {
+        "text": "queima",
+        "start": 6.218,
+        "end": 6.536
+      },
+      {
+        "text": "e",
+        "start": 6.548,
+        "end": 6.607
+      },
+      {
+        "text": "a",
+        "start": 6.619,
+        "end": 6.678
+      },
+      {
+        "text": "noite",
+        "start": 6.69,
+        "end": 7.02
+      },
+      {
+        "text": "congela",
+        "start": 7.032,
+        "end": 7.55
+      },
+      {
+        "text": "como",
+        "start": 7.798,
+        "end": 8.034
+      },
+      {
+        "text": "num",
+        "start": 8.046,
+        "end": 8.164
+      },
+      {
+        "text": "deserto",
+        "start": 8.175,
+        "end": 8.706
+      },
+      {
+        "text": "do",
+        "start": 8.718,
+        "end": 8.812
+      },
+      {
+        "text": "tamanho",
+        "start": 8.824,
+        "end": 9.225
+      },
+      {
+        "text": "do",
+        "start": 9.237,
+        "end": 9.331
+      },
+      {
+        "text": "mundo",
+        "start": 9.343,
+        "end": 9.708
+      }
+    ]
+  },
+  "s4": {
+    "text": "Os rios viram valas secas. As plantas murcham em poucos dias, e as plantações somem junto.",
+    "seconds": 6.287,
+    "words": [
+      {
+        "text": "Os",
+        "start": 0,
+        "end": 0.113
+      },
+      {
+        "text": "rios",
+        "start": 0.125,
+        "end": 0.42
+      },
+      {
+        "text": "viram",
+        "start": 0.432,
+        "end": 0.738
+      },
+      {
+        "text": "valas",
+        "start": 0.75,
+        "end": 1.057
+      },
+      {
+        "text": "secas",
+        "start": 1.068,
+        "end": 1.564
+      },
+      {
+        "text": "As",
+        "start": 2.375,
+        "end": 2.599
+      },
+      {
+        "text": "plantas",
+        "start": 2.61,
+        "end": 3.07
+      },
+      {
+        "text": "murcham",
+        "start": 3.082,
+        "end": 3.46
+      },
+      {
+        "text": "em",
+        "start": 3.471,
+        "end": 3.566
+      },
+      {
+        "text": "poucos",
+        "start": 3.577,
+        "end": 3.978
+      },
+      {
+        "text": "dias",
+        "start": 3.99,
+        "end": 4.368
+      },
+      {
+        "text": "e",
+        "start": 4.627,
+        "end": 4.698
+      },
+      {
+        "text": "as",
+        "start": 4.71,
+        "end": 4.851
+      },
+      {
+        "text": "plantações",
+        "start": 4.863,
+        "end": 5.488
+      },
+      {
+        "text": "somem",
+        "start": 5.5,
+        "end": 5.806
+      },
+      {
+        "text": "junto",
+        "start": 5.818,
+        "end": 6.184
+      }
+    ]
+  },
+  "s5": {
+    "text": "E tem o oxigênio: cerca de metade dele é feita por algas minúsculas do mar. O ar não acaba de uma vez, mas a fábrica para.",
+    "seconds": 7.774,
+    "words": [
+      {
+        "text": "E",
+        "start": 0,
+        "end": 0.067
+      },
+      {
+        "text": "tem",
+        "start": 0.079,
+        "end": 0.256
+      },
+      {
+        "text": "o",
+        "start": 0.268,
+        "end": 0.303
+      },
+      {
+        "text": "oxigênio",
+        "start": 0.315,
+        "end": 1.011
+      },
+      {
+        "text": "cerca",
+        "start": 1.341,
+        "end": 1.671
+      },
+      {
+        "text": "de",
+        "start": 1.683,
+        "end": 1.765
+      },
+      {
+        "text": "metade",
+        "start": 1.777,
+        "end": 2.225
+      },
+      {
+        "text": "dele",
+        "start": 2.237,
+        "end": 2.437
+      },
+      {
+        "text": "é",
+        "start": 2.449,
+        "end": 2.473
+      },
+      {
+        "text": "feita",
+        "start": 2.485,
+        "end": 2.827
+      },
+      {
+        "text": "por",
+        "start": 2.838,
+        "end": 2.968
+      },
+      {
+        "text": "algas",
+        "start": 2.98,
+        "end": 3.286
+      },
+      {
+        "text": "minúsculas",
+        "start": 3.298,
+        "end": 3.911
+      },
+      {
+        "text": "do",
+        "start": 3.923,
+        "end": 4.029
+      },
+      {
+        "text": "mar.",
+        "start": 4.041,
+        "end": 4.265
+      },
+      {
+        "text": "O",
+        "start": 5.076,
+        "end": 5.194
+      },
+      {
+        "text": "ar",
+        "start": 5.206,
+        "end": 5.371
+      },
+      {
+        "text": "não",
+        "start": 5.383,
+        "end": 5.56
+      },
+      {
+        "text": "acaba",
+        "start": 5.571,
+        "end": 5.878
+      },
+      {
+        "text": "de",
+        "start": 5.89,
+        "end": 5.961
+      },
+      {
+        "text": "uma",
+        "start": 5.972,
+        "end": 6.137
+      },
+      {
+        "text": "vez",
+        "start": 6.149,
+        "end": 6.515
+      },
+      {
+        "text": "mas",
+        "start": 6.644,
+        "end": 6.762
+      },
+      {
+        "text": "a",
+        "start": 6.774,
+        "end": 6.927
+      },
+      {
+        "text": "fábrica",
+        "start": 6.939,
+        "end": 7.376
+      },
+      {
+        "text": "para",
+        "start": 7.387,
+        "end": 7.659
+      }
+    ]
+  },
+  "s6": {
+    "text": "E você? Seu corpo é uns sessenta por cento água. Sem beber nada, uma pessoa aguenta mais ou menos três dias.",
+    "seconds": 7.876,
+    "words": [
+      {
+        "text": "E",
+        "start": 0,
+        "end": 0.064
+      },
+      {
+        "text": "você",
+        "start": 0.076,
+        "end": 0.489
+      },
+      {
+        "text": "Seu",
+        "start": 1.299,
+        "end": 1.618
+      },
+      {
+        "text": "corpo",
+        "start": 1.63,
+        "end": 2.019
+      },
+      {
+        "text": "é",
+        "start": 2.031,
+        "end": 2.09
+      },
+      {
+        "text": "uns",
+        "start": 2.101,
+        "end": 2.219
+      },
+      {
+        "text": "sessenta",
+        "start": 2.231,
+        "end": 2.691
+      },
+      {
+        "text": "por",
+        "start": 2.703,
+        "end": 2.832
+      },
+      {
+        "text": "cento",
+        "start": 2.844,
+        "end": 3.186
+      },
+      {
+        "text": "água",
+        "start": 3.198,
+        "end": 3.505
+      },
+      {
+        "text": "Sem",
+        "start": 4.318,
+        "end": 4.566
+      },
+      {
+        "text": "beber",
+        "start": 4.578,
+        "end": 4.884
+      },
+      {
+        "text": "nada",
+        "start": 4.896,
+        "end": 5.226
+      },
+      {
+        "text": "uma",
+        "start": 5.45,
+        "end": 5.615
+      },
+      {
+        "text": "pessoa",
+        "start": 5.627,
+        "end": 5.993
+      },
+      {
+        "text": "aguenta",
+        "start": 6.005,
+        "end": 6.323
+      },
+      {
+        "text": "mais",
+        "start": 6.335,
+        "end": 6.523
+      },
+      {
+        "text": "ou",
+        "start": 6.535,
+        "end": 6.665
+      },
+      {
+        "text": "menos",
+        "start": 6.677,
+        "end": 7.019
+      },
+      {
+        "text": "três",
+        "start": 7.031,
+        "end": 7.325
+      },
+      {
+        "text": "dias",
+        "start": 7.337,
+        "end": 7.785
+      }
+    ]
+  },
+  "s7": {
+    "text": "Sem água, a Terra vira um Marte. Pronto: agora você sabe por que, pra procurar vida em outro planeta, a NASA primeiro procura água.",
+    "seconds": 8.448,
+    "words": [
+      {
+        "text": "Sem",
+        "start": 0,
+        "end": 0.275
+      },
+      {
+        "text": "água",
+        "start": 0.287,
+        "end": 0.594
+      },
+      {
+        "text": "a",
+        "start": 0.782,
+        "end": 0.888
+      },
+      {
+        "text": "Terra",
+        "start": 0.9,
+        "end": 1.23
+      },
+      {
+        "text": "vira",
+        "start": 1.242,
+        "end": 1.443
+      },
+      {
+        "text": "um",
+        "start": 1.454,
+        "end": 1.513
+      },
+      {
+        "text": "Marte",
+        "start": 1.525,
+        "end": 1.938
+      },
+      {
+        "text": "Pronto",
+        "start": 2.749,
+        "end": 3.114
+      },
+      {
+        "text": "agora",
+        "start": 3.386,
+        "end": 3.739
+      },
+      {
+        "text": "você",
+        "start": 3.751,
+        "end": 3.987
+      },
+      {
+        "text": "sabe",
+        "start": 3.999,
+        "end": 4.329
+      },
+      {
+        "text": "por",
+        "start": 4.341,
+        "end": 4.506
+      },
+      {
+        "text": "que",
+        "start": 4.518,
+        "end": 4.73
+      },
+      {
+        "text": "pra",
+        "start": 4.93,
+        "end": 5.072
+      },
+      {
+        "text": "procurar",
+        "start": 5.084,
+        "end": 5.544
+      },
+      {
+        "text": "vida",
+        "start": 5.555,
+        "end": 5.768
+      },
+      {
+        "text": "em",
+        "start": 5.779,
+        "end": 5.862
+      },
+      {
+        "text": "outro",
+        "start": 5.874,
+        "end": 6.121
+      },
+      {
+        "text": "planeta",
+        "start": 6.133,
+        "end": 6.64
+      },
+      {
+        "text": "a",
+        "start": 6.852,
+        "end": 6.923
+      },
+      {
+        "text": "NASA",
+        "start": 6.935,
+        "end": 7.265
+      },
+      {
+        "text": "primeiro",
+        "start": 7.277,
+        "end": 7.607
+      },
+      {
+        "text": "procura",
+        "start": 7.619,
+        "end": 8.008
+      },
+      {
+        "text": "água",
+        "start": 8.02,
+        "end": 8.35
+      }
+    ]
+  },
+  "cta": {
+    "text": "Comenta o tema do próximo vídeo, segue a Fenda Umbra e compartilha!",
+    "seconds": 3.967,
+    "words": [
+      {
+        "text": "Comenta",
+        "start": 0,
+        "end": 0.418
+      },
+      {
+        "text": "o",
+        "start": 0.43,
+        "end": 0.48
+      },
+      {
+        "text": "tema",
+        "start": 0.492,
+        "end": 0.742
+      },
+      {
+        "text": "do",
+        "start": 0.755,
+        "end": 0.855
+      },
+      {
+        "text": "próximo",
+        "start": 0.868,
+        "end": 1.33
+      },
+      {
+        "text": "vídeo",
+        "start": 1.342,
+        "end": 1.705
+      },
+      {
+        "text": "segue",
+        "start": 1.98,
+        "end": 2.28
+      },
+      {
+        "text": "a",
+        "start": 2.292,
+        "end": 2.355
+      },
+      {
+        "text": "Fenda",
+        "start": 2.368,
+        "end": 2.73
+      },
+      {
+        "text": "Umbra",
+        "start": 2.743,
+        "end": 3.068
+      },
+      {
+        "text": "e",
+        "start": 3.08,
+        "end": 3.118
+      },
+      {
+        "text": "compartilha",
+        "start": 3.13,
+        "end": 3.855
+      }
+    ]
+  }
+}
