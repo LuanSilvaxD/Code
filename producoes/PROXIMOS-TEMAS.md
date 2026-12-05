@@ -59,3 +59,4 @@ Novos vídeos da lista de 14/11 (ainda não feitos):
 
 ## E se a água sumisse? (roteiro v1 em 04/12/2026)
 - Pedido do público; ao publicar, responder no comentário original com o link (sem citar nome).
+- Entregue em 05/12/2026 (1:07). Drive: 1UY1ZrRkqj6wapCWBomwbXkVNRvSisXTI. Responder no comentário do pedido ao publicar.
