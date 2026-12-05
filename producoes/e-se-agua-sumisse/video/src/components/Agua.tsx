@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { AdditiveBlending, BufferAttribute, Color, DoubleSide, ExtrudeGeometry, IcosahedronGeometry, Shape, Vector3 } from "three";
+import { AdditiveBlending, BackSide, BufferAttribute, Color, DoubleSide, ExtrudeGeometry, IcosahedronGeometry, Quaternion, ShaderMaterial, Shape, Vector3 } from "three";
 import { clamp, rand, type Vec3 } from "../utils/animation";
 import { Ocean } from "./Ocean";
 import { WiltingTree } from "./SunGone";
@@ -26,64 +26,131 @@ const vnoise = (x: number, y: number, z: number) => {
 };
 const fbm = (p: Vector3) => vnoise(p.x * 1.6 + 3, p.y * 1.6, p.z * 1.6 - 1) * 0.6 + vnoise(p.x * 3.6, p.y * 3.6 + 5, p.z * 3.6) * 0.3 + vnoise(p.x * 8, p.y * 8, p.z * 8 + 2) * 0.1;
 
+/* ------------------------------------------------------------------ GLOBO (TERRA → SECA → MARTE) */
+
+// Continentes aproximados por "manchas" (lat, lon, raio em graus). Desenho próprio, simplificado.
+const BLOBS: [number, number, number][] = [
+  // América do Norte + Groenlândia
+  [50, -100, 21], [38, -95, 15], [22, -101, 8], [14, -88, 5], [62, -150, 10], [68, -100, 12], [55, -70, 9], [72, -40, 10],
+  // América do Sul
+  [-4, -62, 16], [-20, -58, 12], [-35, -66, 8], [-48, -70, 5], [6, -70, 8], [-8, -40, 6],
+  // Europa
+  [50, 10, 10], [60, 24, 9], [44, 24, 7], [40, -4, 6], [64, 12, 6],
+  // África
+  [12, 18, 19], [2, 22, 15], [-16, 26, 12], [-28, 25, 7], [26, 8, 14], [24, 30, 10], [8, 40, 7],
+  // Ásia
+  [56, 80, 21], [62, 120, 17], [36, 100, 16], [22, 79, 9], [14, 103, 7], [46, 58, 13], [24, 46, 9], [68, 150, 9], [36, 138, 4], [-2, 114, 5], [-4, 138, 5],
+  // Austrália
+  [-25, 134, 12], [-17, 128, 5],
+];
+const DESERTS: [number, number, number][] = [[23, 10, 13], [24, 32, 7], [23, 47, 7], [-25, 133, 7], [43, 102, 8], [33, -112, 5], [-23, -69, 4]];
+const ang = (lat1: number, lon1: number, lat2: number, lon2: number) => {
+  const r = Math.PI / 180;
+  const c = Math.sin(lat1 * r) * Math.sin(lat2 * r) + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.cos((lon1 - lon2) * r);
+  return Math.acos(clamp(c, -1, 1)) / r;
+};
+type Geo = { land: number; lat: number; desert: number; mount: number };
+const geoAt = (v: Vector3): Geo => {
+  const lat = (Math.asin(clamp(v.y, -1, 1)) * 180) / Math.PI;
+  const lon = (Math.atan2(-v.z, v.x) * 180) / Math.PI;
+  let land = -40;
+  for (const [la, lo, rr] of BLOBS) land = Math.max(land, rr - ang(lat, lon, la, lo));
+  if (lat < -66) land = Math.max(land, 6 + (-66 - lat)); // Antártida
+  land += (fbm(v) - 0.5) * 16; // costa irregular
+  let desert = 0;
+  for (const [la, lo, rr] of DESERTS) desert = Math.max(desert, clamp((rr - ang(lat, lon, la, lo)) / rr, 0, 1));
+  const mount = clamp((vnoise(v.x * 6, v.y * 6 + 3, v.z * 6) - 0.62) * 3, 0, 1);
+  return { land, lat, desert, mount };
+};
+
+const rimMat = (color: string) =>
+  new ShaderMaterial({
+    transparent: true, depthWrite: false, blending: AdditiveBlending, side: BackSide,
+    uniforms: { uColor: { value: new Color(color) }, uGain: { value: 1 } },
+    vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 wp = modelMatrix*vec4(position,1.0); vN = normalize(mat3(modelMatrix)*normal); vV = normalize(cameraPosition - wp.xyz); gl_Position = projectionMatrix*viewMatrix*wp; }`,
+    fragmentShader: `uniform vec3 uColor; uniform float uGain; varying vec3 vN; varying vec3 vV; void main(){ float d = abs(dot(normalize(vN), normalize(vV))); float r = pow(clamp(1.0 - d, 0.0, 1.0), 1.6) * smoothstep(0.0, 0.35, d); gl_FragColor = vec4(uColor * r * uGain, r * uGain); }`,
+  });
+
 /**
- * Terra com 3 estados misturáveis: dry 0..1 (os oceanos somem: bacias marrons afundadas, sem gelo) e
- * mars 0..1 (tudo fica cor de ferrugem). clouds 0..1: casca de nuvens.
+ * Terra com 3 estados misturáveis (faces de cor sólida, estilo low-poly):
+ * dry 0..1 — os oceanos somem (bacias marrons afundadas, sem gelo) · mars 0..1 — tudo vira ferrugem · clouds 0..1.
  */
-export const DryGlobe: React.FC<{ f: number; dry?: number; mars?: number; clouds?: number; r?: number }> = ({ f, dry = 0, mars = 0, clouds = 1, r = 1 }) => {
+export const DryGlobe: React.FC<{ f: number; dry?: number; mars?: number; clouds?: number; r?: number; spin?: number }> = ({ f, dry = 0, mars = 0, clouds = 1, r = 1, spin = 0.004 }) => {
   const base = useMemo(() => {
-    const g = new IcosahedronGeometry(r, 6);
+    const g = new IcosahedronGeometry(1, 16).toNonIndexed();
     const pos = g.attributes.position;
+    const n = pos.count;
     const v = new Vector3();
-    const n = new Float32Array(pos.count);
-    const lat = new Float32Array(pos.count);
-    for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).normalize(); n[i] = fbm(v); lat[i] = Math.abs(v.y); }
-    g.setAttribute("color", new BufferAttribute(new Float32Array(pos.count * 3), 3));
-    return { g, n, lat, orig: Float32Array.from(pos.array as Float32Array) };
-  }, [r]);
+    const vGeo: Geo[] = []; const fGeo: Geo[] = [];
+    for (let i = 0; i < n; i++) { v.fromBufferAttribute(pos, i).normalize(); vGeo.push(geoAt(v)); }
+    for (let t = 0; t < n; t += 3) {
+      const c = new Vector3();
+      for (let k = 0; k < 3; k++) c.add(v.fromBufferAttribute(pos, t + k));
+      fGeo.push(geoAt(c.normalize()));
+    }
+    g.setAttribute("color", new BufferAttribute(new Float32Array(n * 3), 3));
+    return { g, vGeo, fGeo, orig: Float32Array.from(pos.array as Float32Array) };
+  }, []);
   const d = clamp(dry, 0, 1), m = clamp(mars, 0, 1);
-  // atualiza cor e relevo conforme os estados
-  const { g, n, lat, orig } = base;
+  const { g, vGeo, fGeo, orig } = base;
   const pos = g.attributes.position as BufferAttribute, col = g.attributes.color as BufferAttribute;
-  const SEA = 0.56;
-  const deep = C("#123f7a"), shallow = C("#2f78c8"), green = C("#4f9a4a"), sand = C("#c9b07a"), ice = C("#f2f6fa");
-  const basinDeep = C("#4a2e1e"), basin = C("#7a5a3a"), dryLand = C("#c4a066");
-  const rust1 = C("#8a3a1e"), rust2 = C("#c2643a"), rust3 = C("#d98c5a");
-  for (let i = 0; i < pos.count; i++) {
-    const h = n[i];
-    const ocean = h < SEA;
-    const depth = ocean ? clamp((SEA - h) / 0.22, 0, 1) : 0;
-    let wet = ocean ? mix(shallow, deep, depth) : h > 0.68 ? sand : green;
-    if (lat[i] > 0.84) wet = ice;
-    const dryC = ocean ? mix(basin, basinDeep, depth) : mix(dryLand, sand, (h - SEA) * 3);
-    const marsC = ocean ? mix(rust2, rust1, depth) : mix(rust2, rust3, (h - SEA) * 3);
+  const P = {
+    deep: C("#1b4f9a"), mid: C("#2c6fc2"), shallow: C("#4fa3d8"), forest: C("#3f8a3e"), green: C("#62a84a"), tundra: C("#9db08a"),
+    desert: C("#d9bd7a"), mount: C("#7d6b52"), ice: C("#f4f8fb"),
+    basinDeep: C("#4a2e1e"), basin: C("#7a5a3a"), shelf: C("#a8875a"), dryLand: C("#c9a468"),
+    rustDeep: C("#7a3218"), rust: C("#b85a32"), rustLight: C("#d68a5a"),
+  };
+  for (let t = 0; t < fGeo.length; t++) {
+    const q = fGeo[t];
+    const alat = Math.abs(q.lat);
+    const ocean = q.land < 0;
+    const depth = ocean ? clamp(-q.land / 22, 0, 1) : 0;
+    let wet: Color;
+    if (ocean) wet = depth < 0.18 ? P.shallow : mix(P.mid, P.deep, depth);
+    else if (alat > 66 || (q.lat < -60)) wet = P.ice;
+    else if (q.mount > 0.4) wet = mix(P.mount, P.ice, alat > 45 ? 0.6 : 0);
+    else if (q.desert > 0.25) wet = P.desert;
+    else if (alat > 55) wet = P.tundra;
+    else wet = alat < 20 ? P.forest : P.green;
+    const dryC = ocean ? (depth < 0.18 ? P.shelf : mix(P.basin, P.basinDeep, depth)) : q.mount > 0.4 ? P.mount : P.dryLand;
+    const marsC = ocean ? mix(P.rust, P.rustDeep, depth) : q.mount > 0.4 ? P.rustDeep : P.rustLight;
     const c = mix(mix(wet, dryC, d), marsC, m);
-    col.setXYZ(i, c.r, c.g, c.b);
-    const k = 1 - d * (0.012 + depth * 0.05) * (ocean ? 1 : 0) + (ocean ? 0 : 0.012 * (h - SEA));
-    pos.setXYZ(i, orig[i * 3] * k, orig[i * 3 + 1] * k, orig[i * 3 + 2] * k);
+    for (let k = 0; k < 3; k++) col.setXYZ(t * 3 + k, c.r, c.g, c.b);
+  }
+  for (let i = 0; i < vGeo.length; i++) {
+    const q = vGeo[i];
+    const ocean = q.land < 0;
+    const depth = ocean ? clamp(-q.land / 22, 0, 1) : 0;
+    const k = ocean ? 1 - d * (0.01 + depth * 0.045) : 1 + 0.008 + 0.022 * q.mount;
+    pos.setXYZ(i, orig[i * 3] * k * r, orig[i * 3 + 1] * k * r, orig[i * 3 + 2] * k * r);
   }
   pos.needsUpdate = true; col.needsUpdate = true; g.computeVertexNormals();
-  const puffs = useMemo(() => Array.from({ length: 46 }, (_, i) => {
-    const th = rand(`gc${i}`) * Math.PI * 2, ph = Math.acos(2 * rand(`gp${i}`) - 1);
-    return { p: [Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th)] as Vec3, s: 0.08 + rand(`gs${i}`) * 0.12 };
+  const atm = useMemo(() => rimMat("#7cc4ff"), []);
+  atm.uniforms.uColor.value.copy(mix(mix(C("#7cc4ff"), C("#e8d2a8"), d), C("#f0a070"), m));
+  atm.uniforms.uGain.value = 1.1 - 0.55 * d;
+  // nuvens: faixas finas e alongadas rente à superfície (zona equatorial e latitudes médias)
+  const wisps = useMemo(() => Array.from({ length: 60 }, (_, i) => {
+    const band = [6, -8, 45, -48, 58, -58][i % 6];
+    const lat = ((band + (rand(`wl${i}`) - 0.5) * 16) * Math.PI) / 180, lon = rand(`wo${i}`) * Math.PI * 2;
+    const nrm = new Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
+    const qn = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), nrm);
+    const east = new Vector3(-Math.sin(lon), 0, -Math.cos(lon));
+    const qa = new Quaternion().setFromUnitVectors(new Vector3(1, 0, 0).applyQuaternion(qn), east).multiply(qn);
+    return { p: nrm.multiplyScalar(1.022), q: qa, s: [0.09 + rand(`ws${i}`) * 0.13, 0.008, 0.025 + rand(`wt${i}`) * 0.03] as Vec3 };
   }), []);
   const cl = clamp(clouds, 0, 1);
   return (
-    <group rotation={[0.4, f * 0.004, 0]}>
+    <group rotation={[0.35, -0.6 + f * spin, 0]}>
       <mesh geometry={g}>
-        <meshStandardMaterial vertexColors roughness={0.75} flatShading />
+        <meshStandardMaterial vertexColors roughness={0.8} flatShading />
       </mesh>
-      {cl > 0.01 ? puffs.map((p, i) => (
-        <mesh key={i} position={[p.p[0] * r * 1.06, p.p[1] * r * 1.06, p.p[2] * r * 1.06]} scale={[p.s * r * cl, p.s * r * 0.35 * cl, p.s * r * cl]} quaternion={undefined}>
+      {cl > 0.01 ? wisps.map((w, i) => (
+        <mesh key={i} position={[w.p.x * r, w.p.y * r, w.p.z * r]} quaternion={w.q} scale={[w.s[0] * r * (0.4 + 0.6 * cl), w.s[1] * r, w.s[2] * r * (0.4 + 0.6 * cl)]}>
           <icosahedronGeometry args={[1, 1]} />
-          <meshStandardMaterial color="#ffffff" transparent opacity={0.9 * cl} roughness={0.9} flatShading />
+          <meshStandardMaterial color="#ffffff" transparent opacity={0.75 * cl} roughness={0.95} flatShading depthWrite={false} />
         </mesh>
       )) : null}
-      {/* atmosfera: azulada na Terra, quase nada seca, alaranjada em Marte */}
-      <mesh scale={1.06}>
-        <sphereGeometry args={[r, 32, 20]} />
-        <meshBasicMaterial color={mix(mix(C("#8fd0ff"), C("#d8c8a8"), d), C("#e8a070"), m)} transparent opacity={0.13 * (1 - 0.6 * d)} blending={AdditiveBlending} depthWrite={false} />
-      </mesh>
+      <mesh scale={1.1} material={atm}><sphereGeometry args={[r, 48, 32]} /></mesh>
     </group>
   );
 };
