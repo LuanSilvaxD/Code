@@ -95,7 +95,7 @@ async def synth_edge(key: str, text: str, args) -> list[dict]:
 
     for attempt in range(1, 6):
         try:
-            communicate = edge_tts.Communicate(text, args.voice, rate=args.rate, boundary="WordBoundary", proxy=os.environ.get("HTTPS_PROXY") or None)
+            communicate = edge_tts.Communicate(text, args.voice, rate=args.rate, pitch=os.environ.get("VO_PITCH", "+0Hz"), boundary="WordBoundary", proxy=os.environ.get("HTTPS_PROXY") or None)
             words = []
             with open(OUT_AUDIO / f"{key}.mp3", "wb") as f:
                 async for chunk in communicate.stream():

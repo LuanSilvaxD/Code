@@ -50,7 +50,7 @@ export const LIGHTING = {
 } as const;
 
 /** Perspectiva suave: FOV baixo e câmera afastada preservam a leitura do esquema. */
-export const CAMERA = { fov: 24, near: 0.05, far: 600 } as const;
+export const CAMERA = { fov: 40, near: 0.05, far: 900 } as const;
 
 /** Faixas seguras para Shorts/Reels (px numa tela 1080x1920). */
 export const SAFE = {
@@ -77,7 +77,7 @@ export const BACKDROP = { mode: "studio" as "studio" | "sky", tint: "#16244a", h
 /** Cores das palavras-chave nas legendas (as demais palavras ficam brancas). */
 export const KEYWORD_COLOR: Record<string, string> = {};
 // palavras-chave em lavanda-roxo da marca (legível com o contorno escuro); cápsula de palavra-chave usa texto escuro
-export const KEYWORD_DEFAULT = "#b794ff";
+export const KEYWORD_DEFAULT = "#ffc53d"; // dourado da marca Bíblia em 3D
 
 /**
  * Acabamento de imagem (camada 2D por cima de tudo, barato até em render por software):
@@ -87,7 +87,7 @@ export const KEYWORD_DEFAULT = "#b794ff";
 export const POST = {
   vignette: 0.4,
   grain: 0.05,
-  grade: { color: "#8b5cf6", opacity: 0.05 },
+  grade: { color: "#e8a23a", opacity: 0.05 },
   scrimTop: 0.22,
   scrimBottom: 0.3,
   /** barra de progresso fina no topo (retenção em Shorts/Reels); desligada por padrão */
@@ -98,4 +98,4 @@ export const POST = {
 } as const;
 
 /** Legenda: "pill" = palavra falada numa cápsula colorida (estilo Shorts); "color" = só muda a cor. */
-export const CAPTION_STYLE = { active: "pill" as "pill" | "color", pillColor: "#8b5cf6", pillText: "#ffffff" }; // roxo da marca
+export const CAPTION_STYLE = { active: "pill" as "pill" | "color", pillColor: "#e8a23a", pillText: "#1a0f08" }; // dourado da marca

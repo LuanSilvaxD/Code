@@ -1,32 +1,31 @@
-// Identidade do canal FENDA UMBRA — um único lugar para nome, cores, abertura e encerramento.
-// Conceito: uma FENDA de luz que se abre na SOMBRA (umbra) e revela o que está escondido dentro das coisas.
-// Por isso o vídeo abre com a fenda se abrindo sobre a maquete e fecha com ela se fechando sobre a marca.
-// Troque aqui (e só aqui) se a marca mudar; componentes em components/Brand.tsx leem estes valores.
+// Identidade do canal BÍBLIA EM 3D — histórias da Bíblia contadas com animação 3D.
+// Conceito: a LUZ que sai de um livro aberto. Abertura = gancho escrito no frame 1 + selo no canto;
+// encerramento = raios de luz, o livro se abre e a marca aparece. Paleta quente de entardecer (dourado sobre roxo-noite).
 
 import { OUTRO_SECONDS } from "./utils/timing";
 
 export const BRAND = {
-  name: "FENDA UMBRA",
+  name: "BÍBLIA EM 3D",
   /** chamada escrita no encerramento */
-  cta: "Comente o próximo tema · siga e compartilhe",
+  cta: "Siga e compartilhe com quem precisa ouvir",
   /**
    * Chamada FALADA pelo narrador no encerramento (a "propaganda" do canal). Vai em scripts/narration.json
    * com a chave "cta" — sempre este texto, igual em todo vídeo, para virar a assinatura sonora do canal.
    * Curta de propósito (~4 s): cada segundo aqui sai do tempo da explicação.
    */
-  ctaVoice: "Comenta o tema do próximo vídeo, segue a Fenda Umbra e compartilha!",
+  ctaVoice: "Segue o Bíblia em 3D e compartilha com quem precisa ouvir isso.",
   // paleta do logo (public/brand/logo.png): sombra arroxeada + fenda de luz roxa com núcleo quase branco
   colors: {
-    umbra: "#0b0812", // sombra (fundo da marca, abertura/encerramento)
-    umbra2: "#171222", // pedestal e cartões
-    accent: "#8b5cf6", // a luz roxa da fenda: destaque da marca, cápsula da legenda
-    accentDeep: "#5b33d6", // brilho/halo
-    light: "#c4b5fd", // lavanda (texto secundário, bordas)
-    core: "#f5f0ff", // núcleo branco da rachadura
-    cream: "#ece6ff", // texto principal da marca
+    umbra: "#120c16", // noite quente (fundo da marca)
+    umbra2: "#231824", // cartões
+    accent: "#e8a23a", // dourado da luz (destaque da marca, cápsula da legenda)
+    accentDeep: "#b8641e", // brilho/halo âmbar
+    light: "#f6d9a0", // creme dourado (texto secundário)
+    core: "#fff6e0", // núcleo da luz
+    cream: "#fff4dc", // texto principal da marca
   },
   /** logo oficial em public/brand/logo.png (800×800, fundo escuro — aparece com máscara radial) */
-  logo: "brand/logo.png",
+  logo: "brand/logo.png", // não usado: o logo é vetorial (components/Brand.tsx)
   intro: {
     /** fenda abre entre estes frames (a 1ª fala entra em ~0,45 s = frame 13) */
     openStart: 2,

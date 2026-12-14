@@ -257,7 +257,7 @@ export const Figure: React.FC<{ f: number; look: Look; pose?: Pose; props?: Prop
             );
           })}
           {/* saia da túnica com pregas */}
-          <group position={[0, hip + 0.04, 0]} scale={[1, 1, 0.82]}>
+          <group position={[0, hip + 0.04, 0]} rotation={[-0.55 * crouch, 0, 0]} scale={[1, 1 - 0.25 * crouch, 0.82 + 0.5 * crouch]}>
             <mesh geometry={skirtGeo} castShadow receiveShadow><Cloth c={look.robe ?? tunicC} side /></mesh>
             <mesh position={[0, -skirtLen, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[skirtBot, 0.012, 6, 40]} /><Cloth c={shade(look.robe ?? tunicC, 0.7)} /></mesh>
             {look.scale ? <mesh geometry={kiltGeo} castShadow><meshStandardMaterial map={scaleTex} color="#ffffff" metalness={0.35} roughness={0.42} side={DoubleSide} /></mesh> : null}
@@ -318,7 +318,7 @@ export const Figure: React.FC<{ f: number; look: Look; pose?: Pose; props?: Prop
                     {!right && props.shield ? (
                       <group rotation={[-rx, 0, -rz * s]}>
                         <group position={[-0.1, 0.14, 0.03]} rotation={[0, 0.35, 0]}>
-                          <mesh rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow><cylinderGeometry args={[0.34, 0.34, 0.04, 32]} />{look.helmet === "feather" ? <Metal c={BRONZE} r={0.42} m={0.4} /> : <Cloth c="#8a5a32" />}</mesh>
+                          <mesh rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow><cylinderGeometry args={[0.34, 0.34, 0.04, 32]} />{look.helmet === "feather" ? <Metal c="#9a6a34" r={0.5} m={0.35} /> : <Cloth c="#8a5a32" />}</mesh>
                           <mesh position={[-0.022, 0, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.33, 0.018, 8, 40]} /><Metal c={look.helmet === "feather" ? BRONZE_HI : "#5a4030"} r={0.35} m={look.helmet === "feather" ? 0.5 : 0} /></mesh>
                           <mesh position={[-0.028, 0, 0]} rotation={[0, 0, Math.PI / 2]}><sphereGeometry args={[0.07, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2]} /><Metal c={BRONZE_HI} r={0.3} m={0.6} /></mesh>
                           {look.helmet === "feather" ? null : [0.15, 0.24].map((r) => <mesh key={r} position={[-0.021, 0, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[r, 0.006, 4, 32]} /><Cloth c="#5a3a20" /></mesh>)}

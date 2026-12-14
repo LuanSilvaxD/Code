@@ -8,8 +8,7 @@ import { CornerBug, HookText, SeriesTag } from "./components/Hook2D";
 import { LikeSubscribe } from "./components/LikeSubscribe";
 import { HOOK, OPENING } from "./opening";
 import { CameraController } from "./components/CameraController";
-import { Lighting } from "./components/Lighting";
-import { MascotFromTracks } from "./components/Mascot";
+import { DaviOverlay } from "./scenes/DaviOverlay";
 import { PostFx, ProgressBar, Scrims } from "./components/PostFx";
 import { PostFx3D } from "./components/PostFx3D";
 import { ScreenFxOverlay, useScreenFx } from "./components/ScreenFx";
@@ -40,7 +39,7 @@ const OpeningHook: React.FC = () => {
     <>
       {HOOK.tag ? <SeriesTag v={track("tag", frame)} text={HOOK.tag} top={(HOOK.top ?? 560) - 90} /> : null}
       <HookText v={track("hook", frame)} lines={HOOK.lines} top={HOOK.top} />
-      <LikeSubscribe t={track("ls", frame)} top={400} side="right" />
+      <LikeSubscribe t={track("ls", frame)} top={400} side="left" />
       <CornerBug />
     </>
   );
@@ -56,10 +55,7 @@ export const MainSequence: React.FC = () => {
       <Background />
       <ThreeCanvas width={width} height={height} gl={{ antialias: true }} shadows="percentage" flat camera={{ fov: CAMERA.fov, near: CAMERA.near, far: CAMERA.far, position: [8, 6, 30] }}>
         <CameraController />
-        <Lighting />
         <World />
-        {/* mascote da Fenda Umbra (aparece em todo vídeo; dirigido pelas trilhas mascot.* — utils/mascot.ts) */}
-        <MascotFromTracks />
         {scenes.map((sc) => {
           const Stage = MODULES[sc.id]?.Stage;
           return Stage ? (
@@ -83,6 +79,7 @@ export const MainSequence: React.FC = () => {
         );
       })}
 
+      <DaviOverlay />
       <PostFx />
       <AnimatedCaptions />
       <ProgressBar />

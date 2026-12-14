@@ -1,118 +1,108 @@
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { BRAND } from "../brand";
 import { FONT } from "../theme";
-import { clamp, EASE, rand } from "../utils/animation";
+import { EASE } from "../utils/animation";
 
-// Abertura e encerramento fixos da FENDA UMBRA + marca (wordmark).
-// A "fenda" é uma rachadura vertical irregular: dois painéis de sombra com borda serrilhada que se afastam
-// (abertura) ou se juntam (encerramento); a borda tem o visual do logo: núcleo quase branco com brilho roxo.
+// Marca BÍBLIA EM 3D: um livro aberto do qual sai luz (raios) com uma cruz pequena no centro.
+// Tudo vetorial (SVG), sem PNG. `open` (0..1) abre o livro; `glow` (0..1) acende a luz.
 
-const H = 1920;
-const W = 1080;
-const STEPS = 14;
-// perfil fixo da rachadura (determinístico: random(seed) do Remotion via rand)
-const JAG = Array.from({ length: STEPS + 1 }, (_, i) => (rand(`fenda-${i}`) - 0.5) * 70);
-
-/** p = 0 fechada (tela toda em sombra), p = 1 totalmente aberta. */
-/** `crack`: opacidade da rachadura/brilho (no encerramento ela some depois de fechar para não cortar a marca). */
-export const Slit: React.FC<{ p: number; crack?: number }> = ({ p, crack = 1 }) => {
-  if (p >= 0.999) return null;
-  const gap = p * (W * 0.75); // meia-abertura máxima
-  const edge = (side: -1 | 1) =>
-    JAG.map((j, i) => {
-      const y = (i / STEPS) * H;
-      const x = W / 2 + j * (1 - p * 0.6) + side * gap;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    });
-  const left = `0,0 ${edge(-1).join(" ")} 0,${H}`;
-  const right = `${W},0 ${edge(1).join(" ")} ${W},${H}`;
-  const glow = clamp(1 - p * 1.4, 0, 1) * crack;
-  const { umbra, accent, core } = BRAND.colors;
+export const Logo: React.FC<{ size: number; opacity?: number; open?: number; glow?: number }> = ({ size, opacity = 1, open = 1, glow = 1 }) => {
+  const { accent, accentDeep, core, umbra } = BRAND.colors;
+  const lift = 1 - open; // páginas fechando para cima
   return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
+    <svg width={size} height={size} viewBox="0 0 200 200" style={{ opacity, overflow: "visible" }}>
       <defs>
-        <filter id="fenda-glow" x="-20%" y="-5%" width="140%" height="110%">
-          <feGaussianBlur stdDeviation="10" />
-        </filter>
+        <radialGradient id="bib-halo" cx="50%" cy="52%" r="50%">
+          <stop offset="0%" stopColor={core} stopOpacity={0.95 * glow} />
+          <stop offset="35%" stopColor={accent} stopOpacity={0.55 * glow} />
+          <stop offset="100%" stopColor={accentDeep} stopOpacity={0} />
+        </radialGradient>
+        <linearGradient id="bib-ray" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stopColor={core} stopOpacity={0.9 * glow} />
+          <stop offset="100%" stopColor={accent} stopOpacity={0} />
+        </linearGradient>
+        <linearGradient id="bib-page" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#f3e2bd" />
+          <stop offset="100%" stopColor="#fff8e6" />
+        </linearGradient>
       </defs>
-      {/* luz vazando pela fenda */}
-      <polyline points={edge(-1).join(" ")} fill="none" stroke={accent} strokeWidth={30} opacity={0.85 * glow} filter="url(#fenda-glow)" />
-      <polyline points={edge(1).join(" ")} fill="none" stroke={accent} strokeWidth={30} opacity={0.85 * glow} filter="url(#fenda-glow)" />
-      <polygon points={left} fill={umbra} />
-      <polygon points={right} fill={umbra} />
-      <polyline points={edge(-1).join(" ")} fill="none" stroke={accent} strokeWidth={9} opacity={0.9 * glow} />
-      <polyline points={edge(1).join(" ")} fill="none" stroke={accent} strokeWidth={9} opacity={0.9 * glow} />
-      <polyline points={edge(-1).join(" ")} fill="none" stroke={core} strokeWidth={3.5} opacity={glow} />
-      <polyline points={edge(1).join(" ")} fill="none" stroke={core} strokeWidth={3.5} opacity={glow} />
+      <circle cx="100" cy="104" r="96" fill="url(#bib-halo)" />
+      {/* raios */}
+      {Array.from({ length: 9 }, (_, i) => {
+        const a = (-70 + i * 17.5) * (Math.PI / 180);
+        const L = i % 2 ? 70 : 92;
+        const x = 100 + Math.sin(a) * L, y = 112 - Math.cos(a) * L;
+        const w = 4.5;
+        const px = Math.cos(a) * w, py = Math.sin(a) * w;
+        return <polygon key={i} points={`${100 - px},${112 - py} ${100 + px},${112 + py} ${x},${y}`} fill="url(#bib-ray)" />;
+      })}
+      {/* cruz de luz */}
+      <g opacity={glow}>
+        <rect x="96.5" y="58" width="7" height="44" rx="2" fill={core} />
+        <rect x="85" y="70" width="30" height="7" rx="2" fill={core} />
+      </g>
+      {/* livro aberto */}
+      <g>
+        <path d={`M100 ${118 + 6 * lift} C 80 ${108 - 10 * lift}, 52 ${108 - 4 * lift}, 30 ${116 - 30 * lift} L 30 ${150 - 22 * lift} C 52 ${142 - 4 * lift}, 80 ${143}, 100 ${152} Z`} fill="url(#bib-page)" stroke={umbra} strokeWidth="2" />
+        <path d={`M100 ${118 + 6 * lift} C 120 ${108 - 10 * lift}, 148 ${108 - 4 * lift}, 170 ${116 - 30 * lift} L 170 ${150 - 22 * lift} C 148 ${142 - 4 * lift}, 120 ${143}, 100 ${152} Z`} fill="url(#bib-page)" stroke={umbra} strokeWidth="2" />
+        {[0, 1, 2].map((i) => <path key={i} d={`M${42 + i * 4} ${124 + i * 7} C 62 ${118 + i * 7}, 82 ${120 + i * 7}, 94 ${128 + i * 7}`} fill="none" stroke="#c8a878" strokeWidth="1.6" opacity={open} />)}
+        {[0, 1, 2].map((i) => <path key={`r${i}`} d={`M${158 - i * 4} ${124 + i * 7} C 138 ${118 + i * 7}, 118 ${120 + i * 7}, 106 ${128 + i * 7}`} fill="none" stroke="#c8a878" strokeWidth="1.6" opacity={open} />)}
+        <path d="M26 152 C 52 144, 80 146, 100 156 C 120 146, 148 144, 174 152 L 174 160 C 148 152, 120 154, 100 164 C 80 154, 52 152, 26 160 Z" fill="#7a2e22" stroke={umbra} strokeWidth="2" />
+      </g>
     </svg>
   );
 };
 
-/** Marca: FENDA ╱ UMBRA, com a rachadura roxa (núcleo branco) entre as palavras. */
+/** Marca escrita: BÍBLIA (creme) EM 3D (dourado). */
 export const Wordmark: React.FC<{ size?: number; opacity?: number }> = ({ size = 34, opacity = 1 }) => {
-  const { accent, core, cream } = BRAND.colors;
-  const [a, b] = BRAND.name.split(" ");
+  const { accent, cream } = BRAND.colors;
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: size * 0.32, opacity, fontFamily: FONT, fontWeight: 900, fontSize: size, letterSpacing: size * 0.18, color: cream, textShadow: "0 4px 14px rgba(0,0,0,0.6)" }}>
-      <span>{a}</span>
-      <svg width={size * 0.5} height={size * 1.15} viewBox="0 0 20 46">
-        <polyline points="12,0 6,12 13,20 5,31 11,38 8,46" fill="none" stroke={accent} strokeWidth={6} strokeLinejoin="round" opacity={0.8} />
-        <polyline points="12,0 6,12 13,20 5,31 11,38 8,46" fill="none" stroke={core} strokeWidth={2.4} strokeLinejoin="round" />
-      </svg>
-      <span>{b}</span>
+    <div style={{ display: "flex", alignItems: "baseline", gap: size * 0.3, opacity, fontFamily: FONT, fontWeight: 900, fontSize: size, letterSpacing: size * 0.14, color: cream, textShadow: "0 4px 14px rgba(0,0,0,0.6)" }}>
+      <span>BÍBLIA</span>
+      <span style={{ color: accent }}>EM 3D</span>
     </div>
   );
 };
 
-/** Logo oficial com máscara radial (o fundo escuro do PNG se funde à sombra da cena). */
-export const Logo: React.FC<{ size: number; opacity?: number }> = ({ size, opacity = 1 }) => (
-  <Img
-    src={staticFile(BRAND.logo)}
-    style={{ width: size, height: size, opacity, WebkitMaskImage: "radial-gradient(circle at 50% 50%, #000 52%, transparent 70%)", maskImage: "radial-gradient(circle at 50% 50%, #000 52%, transparent 70%)" }}
-  />
-);
-
-/** Abertura: a fenda se abre sobre a maquete; a marca aparece pequena no topo e sai. */
+/** Abertura alternativa (OPENING = "fenda" no template): um clarão dourado revela a cena. */
 export const BrandIntro: React.FC = () => {
   const frame = useCurrentFrame();
   const { openStart, openEnd, wordmarkUntil } = BRAND.intro;
   if (frame > wordmarkUntil + 2) return null;
-  const p = interpolate(frame, [openStart, openEnd], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE.inOut });
+  const p = interpolate(frame, [openStart, openEnd], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE.inOut });
   const wm = interpolate(frame, [openStart + 4, openStart + 12, wordmarkUntil - 12, wordmarkUntil], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <Slit p={p} />
-      {/* 205 px: abaixo das abas do topo do TikTok e acima dos badges (262 px) */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 205, display: "flex", justifyContent: "center" }}>
-        <Wordmark size={30} opacity={wm} />
-      </div>
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 45%, ${BRAND.colors.core} 0%, ${BRAND.colors.accent} 30%, ${BRAND.colors.umbra} 75%)`, opacity: p }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 205, display: "flex", justifyContent: "center" }}><Wordmark size={30} opacity={wm} /></div>
     </AbsoluteFill>
   );
 };
 
-/** Encerramento: a fenda se fecha sobre a maquete; marca grande + chamada. Ocupa os últimos BRAND.outro.seconds. */
+/** Encerramento: a cena escurece, raios de luz sobem, o livro se abre e a marca aparece. */
 export const BrandOutro: React.FC = () => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
   const len = Math.round(BRAND.outro.seconds * fps);
   const local = frame - (durationInFrames - len);
   if (local < 0) return null;
-  const p = interpolate(local, [0, 18], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE.inOut });
-  const wm = interpolate(local, [21, 31], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE.out });
-  const cta = interpolate(local, [18, 30], [0, 1] /* entra junto com a chamada falada (CTA_OFFSET) */, { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  // a rachadura brilha enquanto fecha e se apaga antes da marca entrar
-  const crack = interpolate(local, [12, 22], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const k = (a: number, b: number, e = EASE.inOut) => interpolate(local, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: e });
+  const dark = k(0, 16);
+  const open = k(10, 30, EASE.out);
+  const glow = k(16, 34);
+  const wm = k(24, 36, EASE.out);
+  const cta = k(30, 42);
+  const { umbra, accent } = BRAND.colors;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <Slit p={p} crack={crack} />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 34 }}>
-        <div style={{ scale: String(0.85 + 0.15 * wm), marginBottom: -20 }}>
-          <Logo size={340} opacity={wm} />
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 42%, #3a2418 0%, ${umbra} 70%)`, opacity: dark }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, ${accent}55 0%, transparent 55%)`, opacity: glow }} />
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 30, opacity: dark }}>
+        <div style={{ scale: String(0.8 + 0.2 * open), translate: `0px ${(1 - open) * 30}px` }}>
+          <Logo size={380} open={open} glow={glow} />
         </div>
-        <div style={{ scale: String(0.9 + 0.1 * wm) }}>
-          <Wordmark size={64} opacity={wm} />
-        </div>
-        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 36, color: BRAND.colors.light, opacity: cta, letterSpacing: 1, translate: `0px ${(1 - cta) * 14}px` }}>{BRAND.cta}</div>
+        <div style={{ scale: String(0.9 + 0.1 * wm) }}><Wordmark size={72} opacity={wm} /></div>
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 38, color: BRAND.colors.light, opacity: cta, letterSpacing: 1, translate: `0px ${(1 - cta) * 14}px`, textAlign: "center", padding: "0 90px" }}>{BRAND.cta}</div>
       </AbsoluteFill>
     </AbsoluteFill>
   );

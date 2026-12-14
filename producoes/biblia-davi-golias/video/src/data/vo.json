@@ -1,974 +1,754 @@
 {
   "s1": {
-    "text": "E se toda a água dos mares, dos rios e das nuvens sumisse agora? O planeta azul ficaria marrom em um segundo.",
-    "seconds": 6.871,
+    "text": "Por quarenta dias, um gigante desafiou o exército de Israel. E ninguém teve coragem de enfrentá-lo.",
+    "seconds": 6.916,
     "words": [
       {
-        "text": "E",
+        "text": "Por",
         "start": 0,
-        "end": 0.063
+        "end": 0.08
       },
       {
-        "text": "se",
-        "start": 0.075,
-        "end": 0.24
+        "text": "quarenta",
+        "start": 0.093,
+        "end": 0.616
       },
       {
-        "text": "toda",
-        "start": 0.252,
-        "end": 0.523
-      },
-      {
-        "text": "a",
-        "start": 0.535,
-        "end": 0.57
-      },
-      {
-        "text": "água",
-        "start": 0.582,
-        "end": 0.841
-      },
-      {
-        "text": "dos",
-        "start": 0.853,
-        "end": 1.03
-      },
-      {
-        "text": "mares",
-        "start": 1.042,
-        "end": 1.478
-      },
-      {
-        "text": "dos",
-        "start": 1.69,
-        "end": 1.903
-      },
-      {
-        "text": "rios",
-        "start": 1.915,
-        "end": 2.115
-      },
-      {
-        "text": "e",
-        "start": 2.127,
-        "end": 2.221
-      },
-      {
-        "text": "das",
-        "start": 2.233,
-        "end": 2.433
-      },
-      {
-        "text": "nuvens",
-        "start": 2.445,
-        "end": 2.787
-      },
-      {
-        "text": "sumisse",
-        "start": 2.799,
-        "end": 3.165
-      },
-      {
-        "text": "agora",
-        "start": 3.176,
-        "end": 3.554
-      },
-      {
-        "text": "O",
-        "start": 4.364,
-        "end": 4.482
-      },
-      {
-        "text": "planeta",
-        "start": 4.494,
-        "end": 4.895
-      },
-      {
-        "text": "azul",
-        "start": 4.907,
-        "end": 5.178
-      },
-      {
-        "text": "ficaria",
-        "start": 5.19,
-        "end": 5.626
-      },
-      {
-        "text": "marrom",
-        "start": 5.638,
-        "end": 6.086
-      },
-      {
-        "text": "em",
-        "start": 6.098,
-        "end": 6.157
+        "text": "dias",
+        "start": 0.629,
+        "end": 1.037
       },
       {
         "text": "um",
-        "start": 6.169,
-        "end": 6.263
+        "start": 1.317,
+        "end": 1.458
       },
       {
-        "text": "segundo",
-        "start": 6.275,
-        "end": 6.77
+        "text": "gigante",
+        "start": 1.47,
+        "end": 2.006
+      },
+      {
+        "text": "desafiou",
+        "start": 2.019,
+        "end": 2.504
+      },
+      {
+        "text": "o",
+        "start": 2.516,
+        "end": 2.606
+      },
+      {
+        "text": "exército",
+        "start": 2.618,
+        "end": 3.192
+      },
+      {
+        "text": "de",
+        "start": 3.205,
+        "end": 3.307
+      },
+      {
+        "text": "Israel",
+        "start": 3.32,
+        "end": 3.805
+      },
+      {
+        "text": "E",
+        "start": 4.686,
+        "end": 4.788
+      },
+      {
+        "text": "ninguém",
+        "start": 4.8,
+        "end": 5.234
+      },
+      {
+        "text": "teve",
+        "start": 5.247,
+        "end": 5.489
+      },
+      {
+        "text": "coragem",
+        "start": 5.502,
+        "end": 5.987
+      },
+      {
+        "text": "de",
+        "start": 5.999,
+        "end": 6.114
+      },
+      {
+        "text": "enfrentá-lo",
+        "start": 6.127,
+        "end": 6.829
       }
     ]
   },
   "s2": {
-    "text": "O mar cobre setenta e um por cento da Terra. Sem ele, aparecem vales de quase quatro quilômetros de fundura. E a Fossa das Marianas vira um buraco de onze quilômetros.",
-    "seconds": 10.634,
+    "text": "Era Golias, um guerreiro filisteu de quase três metros, coberto por uma armadura de bronze de mais de cinquenta quilos.",
+    "seconds": 7.236,
     "words": [
       {
-        "text": "O",
+        "text": "Era",
         "start": 0,
-        "end": 0.052
+        "end": 0.186
       },
       {
-        "text": "mar",
-        "start": 0.064,
-        "end": 0.276
-      },
-      {
-        "text": "cobre",
-        "start": 0.288,
-        "end": 0.559
-      },
-      {
-        "text": "setenta",
-        "start": 0.571,
-        "end": 1.019
-      },
-      {
-        "text": "e",
-        "start": 1.031,
-        "end": 1.055
+        "text": "Golias",
+        "start": 0.199,
+        "end": 0.747
       },
       {
         "text": "um",
-        "start": 1.066,
-        "end": 1.196
+        "start": 1.13,
+        "end": 1.245
       },
       {
-        "text": "por",
-        "start": 1.208,
-        "end": 1.349
+        "text": "guerreiro",
+        "start": 1.258,
+        "end": 1.64
       },
       {
-        "text": "cento",
-        "start": 1.361,
-        "end": 1.691
-      },
-      {
-        "text": "da",
-        "start": 1.703,
-        "end": 1.809
-      },
-      {
-        "text": "Terra",
-        "start": 1.821,
-        "end": 2.187
-      },
-      {
-        "text": "Sem",
-        "start": 2.998,
-        "end": 3.34
-      },
-      {
-        "text": "ele",
-        "start": 3.351,
-        "end": 3.564
-      },
-      {
-        "text": "aparecem",
-        "start": 3.752,
-        "end": 4.271
-      },
-      {
-        "text": "vales",
-        "start": 4.283,
-        "end": 4.601
+        "text": "filisteu",
+        "start": 1.653,
+        "end": 2.074
       },
       {
         "text": "de",
-        "start": 4.613,
-        "end": 4.731
+        "start": 2.087,
+        "end": 2.201
       },
       {
         "text": "quase",
-        "start": 4.743,
-        "end": 5.073
+        "start": 2.214,
+        "end": 2.597
       },
       {
-        "text": "quatro",
-        "start": 5.085,
-        "end": 5.439
+        "text": "três",
+        "start": 2.61,
+        "end": 2.928
       },
       {
-        "text": "quilômetros",
-        "start": 5.45,
-        "end": 6.005
+        "text": "metros",
+        "start": 2.941,
+        "end": 3.439
       },
       {
-        "text": "de",
-        "start": 6.016,
-        "end": 6.099
+        "text": "coberto",
+        "start": 3.668,
+        "end": 4.242
       },
       {
-        "text": "fundura",
-        "start": 6.111,
-        "end": 6.63
+        "text": "por",
+        "start": 4.255,
+        "end": 4.37
       },
       {
-        "text": "E",
-        "start": 7.443,
-        "end": 7.561
+        "text": "uma",
+        "start": 4.383,
+        "end": 4.485
       },
       {
-        "text": "a",
-        "start": 7.573,
-        "end": 7.667
-      },
-      {
-        "text": "Fossa",
-        "start": 7.679,
-        "end": 8.009
-      },
-      {
-        "text": "das",
-        "start": 8.021,
-        "end": 8.163
-      },
-      {
-        "text": "Marianas",
-        "start": 8.174,
-        "end": 8.705
-      },
-      {
-        "text": "vira",
-        "start": 8.717,
-        "end": 8.906
-      },
-      {
-        "text": "um",
-        "start": 8.917,
-        "end": 8.965
-      },
-      {
-        "text": "buraco",
-        "start": 8.976,
-        "end": 9.401
+        "text": "armadura",
+        "start": 4.497,
+        "end": 5.02
       },
       {
         "text": "de",
-        "start": 9.413,
-        "end": 9.554
+        "start": 5.033,
+        "end": 5.135
       },
       {
-        "text": "onze",
-        "start": 9.566,
-        "end": 9.873
+        "text": "bronze",
+        "start": 5.148,
+        "end": 5.543
       },
       {
-        "text": "quilômetros",
-        "start": 9.884,
-        "end": 10.557
+        "text": "de",
+        "start": 5.556,
+        "end": 5.658
+      },
+      {
+        "text": "mais",
+        "start": 5.671,
+        "end": 5.951
+      },
+      {
+        "text": "de",
+        "start": 5.964,
+        "end": 6.066
+      },
+      {
+        "text": "cinquenta",
+        "start": 6.079,
+        "end": 6.64
+      },
+      {
+        "text": "quilos",
+        "start": 6.653,
+        "end": 7.15
       }
     ]
   },
   "s3": {
-    "text": "O céu fica limpo pra sempre: sem nuvem e sem chuva. E sem o mar pra guardar o calor, o dia queima e a noite congela, como num deserto do tamanho do mundo.",
-    "seconds": 9.804,
+    "text": "Até que chegou Davi, um jovem pastor que só tinha ido levar comida para os irmãos.",
+    "seconds": 4.971,
     "words": [
       {
-        "text": "O",
+        "text": "Até",
         "start": 0,
-        "end": 0.053
+        "end": 0.291
       },
       {
-        "text": "céu",
-        "start": 0.065,
-        "end": 0.324
+        "text": "que",
+        "start": 0.304,
+        "end": 0.393
       },
       {
-        "text": "fica",
-        "start": 0.336,
-        "end": 0.584
+        "text": "chegou",
+        "start": 0.406,
+        "end": 0.789
       },
       {
-        "text": "limpo",
-        "start": 0.596,
-        "end": 0.95
+        "text": "Davi",
+        "start": 0.802,
+        "end": 1.184
       },
       {
-        "text": "pra",
-        "start": 0.961,
-        "end": 1.115
+        "text": "um",
+        "start": 1.439,
+        "end": 1.567
       },
       {
-        "text": "sempre",
-        "start": 1.126,
-        "end": 1.563
+        "text": "jovem",
+        "start": 1.58,
+        "end": 1.962
       },
       {
-        "text": "sem",
-        "start": 1.822,
-        "end": 2.023
+        "text": "pastor",
+        "start": 1.975,
+        "end": 2.46
       },
       {
-        "text": "nuvem",
-        "start": 2.034,
-        "end": 2.424
+        "text": "que",
+        "start": 2.473,
+        "end": 2.6
       },
       {
-        "text": "e",
-        "start": 2.435,
-        "end": 2.471
+        "text": "só",
+        "start": 2.613,
+        "end": 2.791
       },
       {
-        "text": "sem",
-        "start": 2.483,
-        "end": 2.671
+        "text": "tinha",
+        "start": 2.804,
+        "end": 3.123
       },
       {
-        "text": "chuva",
-        "start": 2.683,
-        "end": 3.084
+        "text": "ido",
+        "start": 3.136,
+        "end": 3.276
       },
       {
-        "text": "E",
-        "start": 3.895,
-        "end": 4.001
+        "text": "levar",
+        "start": 3.289,
+        "end": 3.608
       },
       {
-        "text": "sem",
-        "start": 4.013,
-        "end": 4.26
+        "text": "comida",
+        "start": 3.621,
+        "end": 4.092
       },
       {
-        "text": "o",
-        "start": 4.272,
-        "end": 4.319
+        "text": "para",
+        "start": 4.105,
+        "end": 4.258
       },
       {
-        "text": "mar",
-        "start": 4.331,
-        "end": 4.579
+        "text": "os",
+        "start": 4.271,
+        "end": 4.296
       },
       {
-        "text": "pra",
-        "start": 4.591,
-        "end": 4.756
-      },
-      {
-        "text": "guardar",
-        "start": 4.767,
-        "end": 5.133
-      },
-      {
-        "text": "o",
-        "start": 5.145,
-        "end": 5.18
-      },
-      {
-        "text": "calor",
-        "start": 5.192,
-        "end": 5.581
-      },
-      {
-        "text": "o",
-        "start": 5.935,
-        "end": 5.994
-      },
-      {
-        "text": "dia",
-        "start": 6.006,
-        "end": 6.206
-      },
-      {
-        "text": "queima",
-        "start": 6.218,
-        "end": 6.536
-      },
-      {
-        "text": "e",
-        "start": 6.548,
-        "end": 6.607
-      },
-      {
-        "text": "a",
-        "start": 6.619,
-        "end": 6.678
-      },
-      {
-        "text": "noite",
-        "start": 6.69,
-        "end": 7.02
-      },
-      {
-        "text": "congela",
-        "start": 7.032,
-        "end": 7.55
-      },
-      {
-        "text": "como",
-        "start": 7.798,
-        "end": 8.034
-      },
-      {
-        "text": "num",
-        "start": 8.046,
-        "end": 8.164
-      },
-      {
-        "text": "deserto",
-        "start": 8.175,
-        "end": 8.706
-      },
-      {
-        "text": "do",
-        "start": 8.718,
-        "end": 8.812
-      },
-      {
-        "text": "tamanho",
-        "start": 8.824,
-        "end": 9.225
-      },
-      {
-        "text": "do",
-        "start": 9.237,
-        "end": 9.331
-      },
-      {
-        "text": "mundo",
-        "start": 9.343,
-        "end": 9.708
+        "text": "irmãos",
+        "start": 4.309,
+        "end": 4.883
       }
     ]
   },
   "s4": {
-    "text": "Os rios viram valas secas. As plantas murcham em poucos dias, e as plantações somem junto.",
-    "seconds": 6.287,
+    "text": "O rei Saul ofereceu a própria armadura. Davi recusou. Pegou só o cajado, uma funda e cinco pedras lisas do riacho.",
+    "seconds": 8.742,
     "words": [
       {
-        "text": "Os",
+        "text": "O",
         "start": 0,
-        "end": 0.113
+        "end": 0.057
       },
       {
-        "text": "rios",
-        "start": 0.125,
-        "end": 0.42
+        "text": "rei",
+        "start": 0.07,
+        "end": 0.325
       },
       {
-        "text": "viram",
-        "start": 0.432,
-        "end": 0.738
+        "text": "Saul",
+        "start": 0.337,
+        "end": 0.644
       },
       {
-        "text": "valas",
-        "start": 0.75,
-        "end": 1.057
+        "text": "ofereceu",
+        "start": 0.656,
+        "end": 1.217
       },
       {
-        "text": "secas",
-        "start": 1.068,
-        "end": 1.564
+        "text": "a",
+        "start": 1.23,
+        "end": 1.307
       },
       {
-        "text": "As",
-        "start": 2.375,
-        "end": 2.599
+        "text": "própria",
+        "start": 1.32,
+        "end": 1.715
       },
       {
-        "text": "plantas",
-        "start": 2.61,
-        "end": 3.07
+        "text": "armadura",
+        "start": 1.728,
+        "end": 2.263
       },
       {
-        "text": "murcham",
-        "start": 3.082,
-        "end": 3.46
+        "text": "Davi",
+        "start": 3.145,
+        "end": 3.565
       },
       {
-        "text": "em",
-        "start": 3.471,
-        "end": 3.566
+        "text": "recusou",
+        "start": 3.578,
+        "end": 4.178
       },
       {
-        "text": "poucos",
-        "start": 3.577,
-        "end": 3.978
+        "text": "Pegou",
+        "start": 5.058,
+        "end": 5.44
       },
       {
-        "text": "dias",
-        "start": 3.99,
-        "end": 4.368
+        "text": "só",
+        "start": 5.453,
+        "end": 5.632
+      },
+      {
+        "text": "o",
+        "start": 5.645,
+        "end": 5.683
+      },
+      {
+        "text": "cajado",
+        "start": 5.696,
+        "end": 6.257
+      },
+      {
+        "text": "uma",
+        "start": 6.448,
+        "end": 6.639
+      },
+      {
+        "text": "funda",
+        "start": 6.652,
+        "end": 6.984
       },
       {
         "text": "e",
-        "start": 4.627,
-        "end": 4.698
+        "start": 6.997,
+        "end": 7.035
       },
       {
-        "text": "as",
-        "start": 4.71,
-        "end": 4.851
+        "text": "cinco",
+        "start": 7.048,
+        "end": 7.341
       },
       {
-        "text": "plantações",
-        "start": 4.863,
-        "end": 5.488
+        "text": "pedras",
+        "start": 7.354,
+        "end": 7.736
       },
       {
-        "text": "somem",
-        "start": 5.5,
-        "end": 5.806
+        "text": "lisas",
+        "start": 7.749,
+        "end": 8.068
       },
       {
-        "text": "junto",
-        "start": 5.818,
-        "end": 6.184
+        "text": "do",
+        "start": 8.081,
+        "end": 8.183
+      },
+      {
+        "text": "riacho",
+        "start": 8.196,
+        "end": 8.68
       }
     ]
   },
   "s5": {
-    "text": "E tem o oxigênio: cerca de metade dele é feita por algas minúsculas do mar. O ar não acaba de uma vez, mas a fábrica para.",
-    "seconds": 7.774,
+    "text": "Golias zombou dele. E Davi respondeu: você vem com espada e lança, mas eu vou em nome do Senhor.",
+    "seconds": 7.166,
     "words": [
       {
-        "text": "E",
+        "text": "Golias",
         "start": 0,
-        "end": 0.067
+        "end": 0.489
       },
       {
-        "text": "tem",
-        "start": 0.079,
-        "end": 0.256
-      },
-      {
-        "text": "o",
-        "start": 0.268,
-        "end": 0.303
-      },
-      {
-        "text": "oxigênio",
-        "start": 0.315,
-        "end": 1.011
-      },
-      {
-        "text": "cerca",
-        "start": 1.341,
-        "end": 1.671
-      },
-      {
-        "text": "de",
-        "start": 1.683,
-        "end": 1.765
-      },
-      {
-        "text": "metade",
-        "start": 1.777,
-        "end": 2.225
+        "text": "zombou",
+        "start": 0.502,
+        "end": 0.91
       },
       {
         "text": "dele",
-        "start": 2.237,
-        "end": 2.437
+        "start": 0.923,
+        "end": 1.306
       },
       {
-        "text": "é",
-        "start": 2.449,
-        "end": 2.473
+        "text": "E",
+        "start": 2.187,
+        "end": 2.276
       },
       {
-        "text": "feita",
-        "start": 2.485,
-        "end": 2.827
+        "text": "Davi",
+        "start": 2.289,
+        "end": 2.646
       },
       {
-        "text": "por",
-        "start": 2.838,
-        "end": 2.968
+        "text": "respondeu",
+        "start": 2.659,
+        "end": 3.258
       },
       {
-        "text": "algas",
-        "start": 2.98,
-        "end": 3.286
+        "text": "você",
+        "start": 3.59,
+        "end": 3.896
       },
       {
-        "text": "minúsculas",
-        "start": 3.298,
-        "end": 3.911
+        "text": "vem",
+        "start": 3.909,
+        "end": 4.125
       },
       {
-        "text": "do",
-        "start": 3.923,
-        "end": 4.029
+        "text": "com",
+        "start": 4.138,
+        "end": 4.266
       },
       {
-        "text": "mar.",
-        "start": 4.041,
-        "end": 4.265
+        "text": "espada",
+        "start": 4.279,
+        "end": 4.712
       },
       {
-        "text": "O",
-        "start": 5.076,
-        "end": 5.194
+        "text": "e",
+        "start": 4.725,
+        "end": 4.763
       },
       {
-        "text": "ar",
-        "start": 5.206,
-        "end": 5.371
-      },
-      {
-        "text": "não",
-        "start": 5.383,
-        "end": 5.56
-      },
-      {
-        "text": "acaba",
-        "start": 5.571,
-        "end": 5.878
-      },
-      {
-        "text": "de",
-        "start": 5.89,
-        "end": 5.961
-      },
-      {
-        "text": "uma",
-        "start": 5.972,
-        "end": 6.137
-      },
-      {
-        "text": "vez",
-        "start": 6.149,
-        "end": 6.515
+        "text": "lança",
+        "start": 4.776,
+        "end": 5.171
       },
       {
         "text": "mas",
-        "start": 6.644,
-        "end": 6.762
+        "start": 5.452,
+        "end": 5.567
       },
       {
-        "text": "a",
-        "start": 6.774,
-        "end": 6.927
+        "text": "eu",
+        "start": 5.58,
+        "end": 5.809
       },
       {
-        "text": "fábrica",
-        "start": 6.939,
-        "end": 7.376
+        "text": "vou",
+        "start": 5.822,
+        "end": 6.013
       },
       {
-        "text": "para",
-        "start": 7.387,
-        "end": 7.659
+        "text": "em",
+        "start": 6.026,
+        "end": 6.115
+      },
+      {
+        "text": "nome",
+        "start": 6.128,
+        "end": 6.46
+      },
+      {
+        "text": "do",
+        "start": 6.472,
+        "end": 6.574
+      },
+      {
+        "text": "Senhor",
+        "start": 6.587,
+        "end": 7.021
       }
     ]
   },
   "s6": {
-    "text": "E você? Seu corpo é uns sessenta por cento água. Sem beber nada, uma pessoa aguenta mais ou menos três dias.",
-    "seconds": 7.876,
+    "text": "Davi correu, girou a funda, e uma única pedra acertou a testa do gigante. Golias caiu com o rosto no chão.",
+    "seconds": 7.793,
     "words": [
       {
-        "text": "E",
+        "text": "Davi",
         "start": 0,
-        "end": 0.064
+        "end": 0.378
       },
       {
-        "text": "você",
-        "start": 0.076,
-        "end": 0.489
+        "text": "correu",
+        "start": 0.39,
+        "end": 0.811
       },
       {
-        "text": "Seu",
-        "start": 1.299,
-        "end": 1.618
+        "text": "girou",
+        "start": 1.117,
+        "end": 1.436
       },
       {
-        "text": "corpo",
-        "start": 1.63,
-        "end": 2.019
+        "text": "a",
+        "start": 1.449,
+        "end": 1.526
       },
       {
-        "text": "é",
-        "start": 2.031,
-        "end": 2.09
+        "text": "funda",
+        "start": 1.538,
+        "end": 1.972
       },
       {
-        "text": "uns",
-        "start": 2.101,
-        "end": 2.219
-      },
-      {
-        "text": "sessenta",
-        "start": 2.231,
-        "end": 2.691
-      },
-      {
-        "text": "por",
-        "start": 2.703,
-        "end": 2.832
-      },
-      {
-        "text": "cento",
-        "start": 2.844,
-        "end": 3.186
-      },
-      {
-        "text": "água",
-        "start": 3.198,
-        "end": 3.505
-      },
-      {
-        "text": "Sem",
-        "start": 4.318,
-        "end": 4.566
-      },
-      {
-        "text": "beber",
-        "start": 4.578,
-        "end": 4.884
-      },
-      {
-        "text": "nada",
-        "start": 4.896,
-        "end": 5.226
+        "text": "e",
+        "start": 2.214,
+        "end": 2.329
       },
       {
         "text": "uma",
-        "start": 5.45,
-        "end": 5.615
+        "start": 2.342,
+        "end": 2.572
       },
       {
-        "text": "pessoa",
-        "start": 5.627,
-        "end": 5.993
+        "text": "única",
+        "start": 2.584,
+        "end": 2.967
       },
       {
-        "text": "aguenta",
-        "start": 6.005,
-        "end": 6.323
+        "text": "pedra",
+        "start": 2.98,
+        "end": 3.248
       },
       {
-        "text": "mais",
-        "start": 6.335,
-        "end": 6.523
+        "text": "acertou",
+        "start": 3.26,
+        "end": 3.694
       },
       {
-        "text": "ou",
-        "start": 6.535,
-        "end": 6.665
+        "text": "a",
+        "start": 3.707,
+        "end": 3.783
       },
       {
-        "text": "menos",
-        "start": 6.677,
-        "end": 7.019
+        "text": "testa",
+        "start": 3.796,
+        "end": 4.089
       },
       {
-        "text": "três",
-        "start": 7.031,
-        "end": 7.325
+        "text": "do",
+        "start": 4.102,
+        "end": 4.191
       },
       {
-        "text": "dias",
-        "start": 7.337,
-        "end": 7.785
+        "text": "gigante",
+        "start": 4.204,
+        "end": 4.753
+      },
+      {
+        "text": "Golias",
+        "start": 5.634,
+        "end": 6.17
+      },
+      {
+        "text": "caiu",
+        "start": 6.182,
+        "end": 6.527
+      },
+      {
+        "text": "com",
+        "start": 6.539,
+        "end": 6.743
+      },
+      {
+        "text": "o",
+        "start": 6.756,
+        "end": 6.807
+      },
+      {
+        "text": "rosto",
+        "start": 6.82,
+        "end": 7.228
+      },
+      {
+        "text": "no",
+        "start": 7.241,
+        "end": 7.343
+      },
+      {
+        "text": "chão",
+        "start": 7.356,
+        "end": 7.726
       }
     ]
   },
   "s7": {
-    "text": "Sem água, a Terra vira um Marte. Pronto: agora você sabe por que, pra procurar vida em outro planeta, a NASA primeiro procura água.",
-    "seconds": 8.448,
+    "text": "O menor de todos venceu o maior, sem uma espada na mão. Primeiro Samuel, capítulo dezessete.",
+    "seconds": 6.863,
     "words": [
       {
-        "text": "Sem",
+        "text": "O",
         "start": 0,
-        "end": 0.275
+        "end": 0.042
       },
       {
-        "text": "água",
-        "start": 0.287,
-        "end": 0.594
+        "text": "menor",
+        "start": 0.055,
+        "end": 0.45
       },
       {
-        "text": "a",
-        "start": 0.782,
-        "end": 0.888
+        "text": "de",
+        "start": 0.463,
+        "end": 0.616
       },
       {
-        "text": "Terra",
-        "start": 0.9,
-        "end": 1.23
+        "text": "todos",
+        "start": 0.629,
+        "end": 1.011
       },
       {
-        "text": "vira",
-        "start": 1.242,
-        "end": 1.443
+        "text": "venceu",
+        "start": 1.024,
+        "end": 1.458
       },
       {
-        "text": "um",
-        "start": 1.454,
-        "end": 1.513
+        "text": "o",
+        "start": 1.471,
+        "end": 1.496
       },
       {
-        "text": "Marte",
-        "start": 1.525,
-        "end": 1.938
+        "text": "maior",
+        "start": 1.509,
+        "end": 1.892
       },
       {
-        "text": "Pronto",
-        "start": 2.749,
-        "end": 3.114
+        "text": "sem",
+        "start": 2.21,
+        "end": 2.414
       },
       {
-        "text": "agora",
-        "start": 3.386,
-        "end": 3.739
+        "text": "uma",
+        "start": 2.427,
+        "end": 2.529
       },
       {
-        "text": "você",
-        "start": 3.751,
-        "end": 3.987
+        "text": "espada",
+        "start": 2.542,
+        "end": 2.963
       },
       {
-        "text": "sabe",
-        "start": 3.999,
-        "end": 4.329
+        "text": "na",
+        "start": 2.976,
+        "end": 3.078
       },
       {
-        "text": "por",
-        "start": 4.341,
-        "end": 4.506
+        "text": "mão",
+        "start": 3.091,
+        "end": 3.409
       },
       {
-        "text": "que",
-        "start": 4.518,
-        "end": 4.73
+        "text": "Primeiro",
+        "start": 4.291,
+        "end": 4.724
       },
       {
-        "text": "pra",
-        "start": 4.93,
-        "end": 5.072
+        "text": "Samuel",
+        "start": 4.737,
+        "end": 5.222
       },
       {
-        "text": "procurar",
-        "start": 5.084,
-        "end": 5.544
+        "text": "capítulo",
+        "start": 5.464,
+        "end": 6.063
       },
       {
-        "text": "vida",
-        "start": 5.555,
-        "end": 5.768
-      },
-      {
-        "text": "em",
-        "start": 5.779,
-        "end": 5.862
-      },
-      {
-        "text": "outro",
-        "start": 5.874,
-        "end": 6.121
-      },
-      {
-        "text": "planeta",
-        "start": 6.133,
-        "end": 6.64
-      },
-      {
-        "text": "a",
-        "start": 6.852,
-        "end": 6.923
-      },
-      {
-        "text": "NASA",
-        "start": 6.935,
-        "end": 7.265
-      },
-      {
-        "text": "primeiro",
-        "start": 7.277,
-        "end": 7.607
-      },
-      {
-        "text": "procura",
-        "start": 7.619,
-        "end": 8.008
-      },
-      {
-        "text": "água",
-        "start": 8.02,
-        "end": 8.35
+        "text": "dezessete",
+        "start": 6.076,
+        "end": 6.791
       }
     ]
   },
   "cta": {
-    "text": "Comenta o tema do próximo vídeo, segue a Fenda Umbra e compartilha!",
-    "seconds": 3.967,
+    "text": "Segue o Bíblia em 3D e compartilha com quem precisa ouvir isso.",
+    "seconds": 3.755,
     "words": [
       {
-        "text": "Comenta",
+        "text": "Segue",
         "start": 0,
-        "end": 0.418
+        "end": 0.355
       },
       {
         "text": "o",
-        "start": 0.43,
-        "end": 0.48
+        "start": 0.367,
+        "end": 0.406
       },
       {
-        "text": "tema",
-        "start": 0.492,
-        "end": 0.742
+        "text": "Bíblia",
+        "start": 0.418,
+        "end": 0.75
       },
       {
-        "text": "do",
-        "start": 0.755,
-        "end": 0.855
+        "text": "em",
+        "start": 0.763,
+        "end": 0.878
       },
       {
-        "text": "próximo",
-        "start": 0.868,
-        "end": 1.33
-      },
-      {
-        "text": "vídeo",
-        "start": 1.342,
-        "end": 1.705
-      },
-      {
-        "text": "segue",
-        "start": 1.98,
-        "end": 2.28
-      },
-      {
-        "text": "a",
-        "start": 2.292,
-        "end": 2.355
-      },
-      {
-        "text": "Fenda",
-        "start": 2.368,
-        "end": 2.73
-      },
-      {
-        "text": "Umbra",
-        "start": 2.743,
-        "end": 3.068
+        "text": "3D",
+        "start": 0.89,
+        "end": 1.452
       },
       {
         "text": "e",
-        "start": 3.08,
-        "end": 3.118
+        "start": 1.464,
+        "end": 1.528
       },
       {
         "text": "compartilha",
-        "start": 3.13,
-        "end": 3.855
+        "start": 1.541,
+        "end": 2.179
+      },
+      {
+        "text": "com",
+        "start": 2.191,
+        "end": 2.357
+      },
+      {
+        "text": "quem",
+        "start": 2.37,
+        "end": 2.587
+      },
+      {
+        "text": "precisa",
+        "start": 2.6,
+        "end": 3.02
+      },
+      {
+        "text": "ouvir",
+        "start": 3.033,
+        "end": 3.339
+      },
+      {
+        "text": "isso",
+        "start": 3.352,
+        "end": 3.684
       }
     ]
   }

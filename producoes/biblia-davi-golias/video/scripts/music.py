@@ -67,13 +67,13 @@ def word(k, i):
 OUTRO = max(2.6, 0.6 + _VO["cta"]["seconds"] + 0.6) if "cta" in _VO else 2.6
 
 # ------------------------------------------------------------------ edite por vídeo
-PALETTE = "natureza"
+PALETTE = "historia"
 VARIANT = ROOT.parent.name  # slug da produção
 n_sc = len(S)
-INTENTS = ["curious", "build", "tense", "tense", "calm", "tense", "resolve"]
-HITS: list[float] = [word("s1", 18), word("s2", 29), word("s5", 24)]
+INTENTS = ["tense", "build", "calm", "curious", "build", "tense", "resolve"]
+HITS: list[float] = [word("s2", 1), word("s6", 9), word("s6", 15) + 0.75]
 
-mix = fm.render(S, INTENTS, DUR, PALETTE, hits=HITS, outro=OUTRO, variant=VARIANT)
+mix = fm.render(S, INTENTS, DUR, PALETTE, hits=HITS, outro=OUTRO, variant=VARIANT, theme=False)  # canal Bíblia em 3D: sem o tema da Fenda Umbra
 OUT.parent.mkdir(parents=True, exist_ok=True)
 sf.write(OUT, mix, fm.SR, subtype="PCM_16")
 print(f"music: {OUT} ({DUR:.1f}s, paleta {PALETTE}, variante {VARIANT})")
