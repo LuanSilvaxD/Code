@@ -4,6 +4,8 @@
  *    PEQUENO: pedrinhas, arbustos, ondas no lago.
  *  - HERO: árvore ancestral + fogueira no terço direito/inferior, com mais detalhe e luz local.
  *  - Tudo aterrado com islandHeight(); sombra cobre a ilha inteira; ~35% de área limpa (lago + campo).
+ *  - v3: montanhas assimétricas com neve ondulada, céu em gradiente, lago escavado com margem de areia,
+ *    luz de recorte atrás, casa com chaminé/fumaça, degrau, cerca e caminho de pedras até a água.
  * Registre em Root.tsx:
  *   <Composition id="LowpolyTest" component={DioramaTest} durationInFrames={150} fps={30} width={1080} height={1920} />
  */
@@ -13,32 +15,15 @@ import React, { useMemo } from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { ConeGeometry, CylinderGeometry, IcosahedronGeometry, Vector3 } from "three";
 import {
-  Atmosphere, Campfire, Cloud, DioramaLights, facet, gradientColors, IslandBase, islandHeight, Matte, PALETTES, Pine, rng, Rock, Tree, Water,
+  Atmosphere, basinWaterLevel, Campfire, Cloud, Cottage, DioramaLights, facet, gradientColors, IslandBase, islandHeight, Matte, Mountain, PALETTES, Pine, rng, Rock, Tree, Water,
 } from "./lowpoly";
 
 const P = PALETTES.porDoSol;
-const ISLAND = { seed: 4, radius: 6, relief: 0.55 };
+const LAKE = { x: 0.3, z: 1.8, r: 1.75, depth: 0.34 };
+const ISLAND = { seed: 4, radius: 6, relief: 0.55, basins: [LAKE] };
+const groundAt = (x: number, z: number) => islandHeight(x, z, ISLAND);
 /** Aterramento: Y exato do terreno em (x, z) − afundamento opcional para não "pousar" na quina. */
 const at = (x: number, z: number, sink = 0.04): [number, number, number] => [x, islandHeight(x, z, ISLAND) - sink, z];
-
-const Mountain: React.FC<{ x: number; z: number; h: number; r: number; seed: number }> = ({ x, z, h, r, seed }) => {
-  const geo = useMemo(
-    () => gradientColors(facet(new ConeGeometry(r, h, 9, 5), seed, 0.14, "radial", 0.9), [[0, "#6b5a6e"], [0.55, "#8a7480"], [0.8, "#b59aa0"], [0.9, "#f3ece8"], [1, "#ffffff"]], { seed, jitter: 0.05 }),
-    [h, r, seed],
-  );
-  const y = islandHeight(x, z, ISLAND);
-  return <mesh geometry={geo} position={[x, y + h / 2 - 0.15, z]} castShadow receiveShadow><Matte /></mesh>;
-};
-
-const House: React.FC<{ x: number; z: number; rot?: number }> = ({ x, z, rot = 0 }) => (
-  <group position={at(x, z, 0.02)} rotation={[0, rot, 0]}>
-    <mesh position={[0, 0.45, 0]} castShadow receiveShadow><boxGeometry args={[1.1, 0.9, 0.9]} /><meshStandardMaterial flatShading color="#e8d6bf" roughness={0.88} metalness={0} /></mesh>
-    <mesh position={[0, 1.15, 0]} rotation={[0, Math.PI / 4, 0]} castShadow><coneGeometry args={[0.95, 0.6, 4]} /><meshStandardMaterial flatShading color="#b0574a" roughness={0.8} metalness={0} /></mesh>
-    <mesh position={[0, 0.3, 0.451]}><planeGeometry args={[0.26, 0.5]} /><meshStandardMaterial color="#5a3d2e" roughness={0.9} metalness={0} /></mesh>
-    <mesh position={[0.32, 0.58, 0.451]}><planeGeometry args={[0.2, 0.2]} /><meshStandardMaterial color="#ffd690" emissive="#ffb84d" emissiveIntensity={1.4} roughness={0.2} metalness={0} /></mesh>
-    <pointLight position={[0.32, 0.58, 0.8]} color="#ffb860" intensity={1.6} distance={2.5} decay={2} />
-  </group>
-);
 
 /** HERO: árvore ancestral — tronco largo com raízes, copa de 8 blocos, mais subdivisão que o entorno. */
 const AncientTree: React.FC<{ x: number; z: number }> = ({ x, z }) => {
@@ -102,14 +87,14 @@ export const DioramaTest: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: P.bg }}>
       <ThreeCanvas width={width} height={height} shadows="soft" gl={{ antialias: true }} camera={{ fov: 34, near: 0.5, far: 200, position: [cam.x, cam.y, cam.z] }}>
         <CamRig pos={cam} />
-        <Atmosphere color={P.bg} density={0.016} />
+        <Atmosphere color={P.bg} zenith={P.zenith} mid={P.mid} density={0.016} />
         {/* sombra: extent = raio + margem para as montanhas → engloba 100% do diorama */}
-        <DioramaLights sky={P.sky} ground={P.ground} sun={P.sun} rim={P.rim} elevationDeg={42} azimuthDeg={40} extent={ISLAND.radius + 2.5} />
+        <DioramaLights sky={P.sky} ground={P.ground} sun={P.sun} rim={P.rim} rimIntensity={0.9} elevationDeg={42} azimuthDeg={40} extent={ISLAND.radius + 2.5} />
         <group position={[0, -1.2, 0]}>
           {/* GRANDE */}
           <IslandBase {...ISLAND} depth={4.2} />
-          <Mountain x={-2.4} z={-3.2} h={5.2} r={2.2} seed={11} />
-          <Mountain x={0.2} z={-3.9} h={3.6} r={1.7} seed={12} />
+          <Mountain seed={11} height={5.2} radius={2.3} position={at(-2.4, -3.2, 0.15)} peak={[0.7, 0.3]} />
+          <Mountain seed={12} height={3.5} radius={1.8} position={at(0.3, -3.9, 0.15)} peak={[-0.5, 0.2]} snowline={0.8} />
           {/* HERO (terço direito) */}
           <AncientTree x={2.6} z={0.6} />
           <Campfire position={at(2.7, 2.5, 0)} scale={1.1} />
@@ -117,10 +102,10 @@ export const DioramaTest: React.FC = () => {
           <Tree seed={2} height={1.9} position={at(-3.6, 1.8)} />
           <Pine seed={3} height={2.4} position={at(-4.2, -1.0)} />
           <Pine seed={6} height={1.9} position={at(-1.0, -1.9)} />
-          <Rock seed={7} size={0.6} position={at(-0.3, 3.4)} />
-          <House x={-1.8} z={0.3} rot={0.5} />
+          <Rock seed={7} size={0.5} position={at(-2.6, 3.0)} />
+          <Cottage x={-1.9} z={0.2} rot={0.5} groundAt={groundAt} pathTo={[-1.05, 1.2]} />
           {/* respiro: lago + campo aberto na frente */}
-          <Water size={2.8} seg={14} position={[0.4, islandHeight(0.4, 1.6, ISLAND) + 0.06, 1.6]} amp={0.025} />
+          <Water size={LAKE.r * 2 * 0.9} seg={14} position={[LAKE.x, basinWaterLevel(LAKE, ISLAND), LAKE.z]} amp={0.02} />
           {/* PEQUENO */}
           <Scatter />
         </group>

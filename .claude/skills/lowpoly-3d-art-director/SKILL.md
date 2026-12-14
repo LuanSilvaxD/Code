@@ -44,9 +44,16 @@ Antes de finalizar qualquer código 3D, valide obrigatoriamente:
 2. **Enquadramento da Sombra:** Os limites (`left`, `right`, `top`, `bottom`) da `directionalLight.shadow.camera` englobam 100% do diorama.
 3. **Respiro Visual:** Pelo menos 30% da área do diorama permanece limpa (água, neve, areia ou grama baixa) para valorizar os agrupamentos de objetos.
 
+## 8. Refinamento Avançado de Diorama (Upgrade v3)
+- **Montanhas Assimétricas (Proibido Cones Puros):** NEVER use `ConeGeometry` simétrico para montanhas. Desloque o vértice do pico fora do centro e aplique ruído horizontal (`X`/`Z`) proporcional à altura para criar cristas e encostas irregulares. A linha de neve deve variar em altura (`Y + noise`) para nunca formar um corte horizontal reto.
+- **Céu com Gradiente (Sky Dome):** NEVER deixe `scene.background` como uma cor sólida chapada. Crie uma esfera envolvente (`BackSide`) com `vertexColors` interpolando do zenite (mais escuro/frio) até o horizonte (quente/atmosférico) combinando com a `FogExp2`.
+- **Água Esculpida (Não Sobreposta):** Para lagos ou rios, ALWAYS rebaixe os vértices do terreno na área da água para formar uma bacia real, pintando as margens em tom de areia/terra úmida antes de posicionar a malha da água (`roughness: 0.1`, `transparent: true`, `opacity: 0.85`).
+- **Luz de Recorte (Rim Light):** Além da `HemisphereLight` e da `DirectionalLight` principal, ALWAYS adicione uma segunda `DirectionalLight` posicionada atrás do diorama (contra-luz, intensidade `0.6` a `1.0`) para destacar a silhueta das árvores, montanhas e nuvens.
+- **Detalhes Narrativos:** Estruturas como casas devem incluir ao menos 3 microdetalhes (ex.: chaminé com esferas de fumaça, degrau na porta, cerca baixa ou caminho de pedras chatas até a água).
+
 ---
 
-## 8. Adaptações obrigatórias para Remotion (render determinístico)
+## 9. Adaptações obrigatórias para Remotion (render determinístico)
 
 O Remotion renderiza cada frame isolado, fora de ordem e em vários processos. Por isso:
 
@@ -57,28 +64,34 @@ O Remotion renderiza cada frame isolado, fora de ordem e em vários processos. P
 - **Sombras:** no `<ThreeCanvas>` use `shadows="soft"` (= PCFSoftShadowMap). Ajuste `extent` de `DioramaLights` ao tamanho da cena: largo demais = sombra borrada/serrilhada; curto demais = sombra cortada.
 - **9:16:** a largura útil é estreita. Uma ilha de raio 6 pede câmera a ~34 u3d com FOV 34° (no teste, 24 u3d cortava as bordas).
 - **Corte visível:** câmera alta demais esconde as camadas da base. No teste, a câmera a 15 u3d de altura não mostrava a rocha; a 7 u3d (≈12° de inclinação) as 3 camadas aparecem.
+- **Gradiente do céu vs. câmera baixa:** câmera de diorama olha quase na horizontal e só vê ~0–17° de elevação. Se o gradiente ocupar o céu inteiro, a tela mostra só a cor do horizonte (visto no teste). O `SkyDome` comprime a transição até ~17°.
+- **Lago em terreno inclinado:** rebaixar só pelo relevo faz a água "transbordar" no lado mais baixo ou sumir no mais alto (visto no teste). A bacia puxa o fundo para um nível único (média da margem − profundidade) e a água fica a 18% da profundidade abaixo da margem.
 - **Emenda entre camadas:** a base de uma camada deve ser um pouco MAIS LARGA que o fundo da anterior (ex.: terra termina em 0,76R, rocha começa em 0,8R). Com o mesmo raio, a deformação de cada uma abre uma fresta clara (visto no teste).
 - **Câmera:** posicione a cada frame (componente que faz `camera.position.copy(...)` + `lookAt`), órbitas de 10–25°, nunca parada > 2 s.
 
-## 9. Kit (`assets/lowpoly.tsx`)
+## 10. Kit (`assets/lowpoly.tsx`)
 
 | Peça | Uso |
 | --- | --- |
 | `rng(seed)`, `noise3(x,y,z,seed)` | aleatório e ruído determinísticos |
 | `fbm2(x,z,seed)` | relevo multi-onda: 3 camadas em 0,5x / 1,2x / 2,5x, amplitudes 1 / 0,45 / 0,2 |
-| `islandHeight(x,z,cfg)` | altura EXATA do topo da ilha → aterramento (`[x, islandHeight(x,z,cfg), z]`) |
+| `islandHeight(x,z,cfg)` | altura EXATA do topo da ilha, já com as bacias escavadas → aterramento |
+| `Basin`, `basinWaterLevel(b,cfg)` | lago esculpido: `cfg.basins=[{x,z,r,depth}]`; fundo nivelado em cos², nível da água plano abaixo da margem |
+| `Mountain` | montanha assimétrica: pico deslocado (`peak`), esporões, ruído ∝ altura, neve com linha ondulada (`snowline`) |
+| `Cottage` | casa com chaminé + fumaça animada, degrau, cerca baixa, janela acesa + PointLight e caminho de pedras até `pathTo` |
+| `SkyDome` | esfera BackSide com gradiente horizonte → zênite, `fog={false}` |
 | `facet(geo, seed, amp, "radial"\|"y", freq)` | deforma sem rasgar e recalcula normais |
 | `gradientColors(geo, stops, {by, jitter, seed})` | cor por altura (`y`) ou distância do centro (`radial`) |
 | `Matte`, `Glossy` | fosco (0,85) / água-gelo-vidro (0,15), ambos `flatShading`, metalness 0 |
 | `Rock`, `Tree`, `Pine`, `Cloud` | objetos médios e pequenos (kitbash de 3–7 peças) |
-| `IslandBase` | ilha em corte: topo fBm (grama→campo seco) · faixa de grama · terra · base rochosa cônica |
+| `IslandBase` | ilha em corte: topo fBm (grama→campo seco) · faixa de grama · terra · base rochosa cônica; pinta as margens das bacias (areia / terra úmida) |
 | `Campfire` | hero/luz local: anel de pedras, toras, chamas emissivas tremulando + `PointLight` quente |
 | `Water` | água facetada com ondulação por frame |
-| `DioramaLights` | Hemisphere FRIA + Directional QUENTE 35–55° com sombra suave + contraluz fria; `extent` = raio + margem |
-| `Atmosphere` | `background` + `FogExp2` com a MESMA cor |
-| `PALETTES` | porDoSol, pastel, deserto, noite (sem RGB puro, já com contraste quente × frio) |
+| `DioramaLights` | Hemisphere FRIA + Directional QUENTE 35–55° com sombra suave + RECORTE atrás do diorama (`rimIntensity` 0,6–1,0, lado oposto a `camDir`); `extent` = raio + margem |
+| `Atmosphere` | `SkyDome` (horizonte→`mid`→`zenith`) + `FogExp2` com a cor EXATA do horizonte |
+| `PALETTES` | porDoSol, pastel, deserto, noite: `bg` (horizonte), `mid`, `zenith`, `sky`, `ground`, `sun`, `rim` — sem RGB puro, já com contraste quente × frio |
 
-## 10. Checklist completo antes de entregar uma cena
+## 11. Checklist completo antes de entregar uma cena
 
 - [ ] Nenhuma primitiva sem `facet()` em item orgânico; nenhum rasgo visível entre facetas.
 - [ ] Malhas com cor por face são não-indexadas; terreno, montanha e folhagem com `vertexColors`; materiais `flatShading`, roughness 0,75–0,92.
@@ -87,7 +100,11 @@ O Remotion renderiza cada frame isolado, fora de ordem e em vários processos. P
 - [ ] 1 hero asset na interseção dos terços, mais detalhado que o entorno.
 - [ ] Sol quente × Hemisphere/sombras frias (ou o inverso à noite) + pelo menos 1 luz local emissiva.
 - [ ] Hemisphere + Directional (35–55°) com sombras; nada só com AmbientLight.
-- [ ] Fog com a cor exata do fundo.
+- [ ] Céu em gradiente (SkyDome), nunca cor chapada; fog com a cor exata do horizonte.
+- [ ] Montanhas sem cone simétrico: pico fora do centro, cristas, neve com linha ondulada.
+- [ ] Água dentro de bacia escavada, com margem de areia/terra úmida; roughness 0,1, opacity 0,85.
+- [ ] Luz de recorte atrás do diorama (0,6–1,0).
+- [ ] Toda casa/estrutura com ≥ 3 microdetalhes narrativos.
 - [ ] Grande + médio + pequeno presentes no mesmo plano.
 - [ ] Todo objeto aterrado com `islandHeight` (afunde 0,02–0,08 para não "pousar" na quina).
 - [ ] Frustum da sombra cobre 100% do diorama (`extent` ≥ raio + altura das montanhas).
@@ -95,7 +112,7 @@ O Remotion renderiza cada frame isolado, fora de ordem e em vários processos. P
 - [ ] Sem `Math.random`, sem relógio; animação por `useCurrentFrame()`.
 - [ ] Still renderizado e conferido (enquadramento 9:16, sombra sem serrilhado, nada cortado).
 
-## 11. Limites (seja honesto com o usuário)
+## 12. Limites (seja honesto com o usuário)
 
 - **Personagens:** facetado puro em rosto e pele tende a ficar duro/"PS1". As regras acima valem para cenário e objetos; para personagens, pergunte ao usuário se quer facetado ou liso antes de aplicar.
 - **Densidade:** cenário muito cheio (vielas com centenas de objetos) custa muito tempo de modelagem por código e de render. Prefira diorama compacto com poucos elementos bem compostos.
