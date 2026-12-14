@@ -39,6 +39,30 @@ export const noise3 = (x: number, y: number, z: number, seed = 1) => {
   );
 };
 
+/**
+ * Relevo multi-onda (pseudo-fBm): 3 camadas de seno/cosseno em 0.5x, 1.2x e 2.5x com amplitude
+ * decrescente (1 / 0.45 / 0.2). Sem Math.random → sem picos artificiais. Retorna ~[-1, 1].
+ */
+export const fbm2 = (x: number, z: number, seed = 1) => {
+  const s = seed * 1.618;
+  const o1 = Math.sin(x * 0.5 + s) * Math.cos(z * 0.5 - s * 0.7);
+  const o2 = Math.sin(x * 1.2 - z * 0.8 + s * 2.1) * Math.cos(z * 1.2 + x * 0.3 - s);
+  const o3 = Math.sin(x * 2.5 + z * 1.7 - s * 0.5) * Math.cos(z * 2.5 - x * 1.1 + s * 1.7);
+  return (o1 * 1 + o2 * 0.45 + o3 * 0.2) / 1.65;
+};
+
+/**
+ * Altura EXATA do topo da ilha em (x, z). Use para aterrar tudo (árvore, pedra, casa):
+ * `position={[x, islandHeight(x, z, cfg), z]}`. A borda cai a 0 para casar com a camada de grama.
+ */
+export type IslandCfg = { seed?: number; radius?: number; relief?: number };
+export const islandHeight = (x: number, z: number, { seed = 3, radius = 6, relief = 0.6 }: IslandCfg = {}) => {
+  const d = Math.hypot(x, z) / radius;
+  if (d >= 1) return 0;
+  const edge = 1 - Math.pow(d, 3);
+  return (fbm2(x * 0.7, z * 0.7, seed) * 0.5 + 0.5) * relief * edge;
+};
+
 /* ------------------------------------------------------------------ facetamento */
 
 /**
@@ -215,51 +239,69 @@ export const Cloud: React.FC<{ seed?: number; size?: number; position?: [number,
 };
 
 /**
- * Ilha-diorama: disco de terreno com relevo + "bolo" de terra em corte por baixo.
- * É a base recortada flutuante do enquadramento de maquete.
+ * Ilha-diorama com CORTE TRANSVERSAL em camadas (aspecto de maquete física):
+ *   topo com relevo pseudo-fBm (grama → campo seco) · faixa de grama na borda · camada de terra ·
+ *   base rochosa cônica. Malhas não-indexadas → transição dura entre faces e entre camadas.
+ * Aterre os objetos com `islandHeight(x, z, { seed, radius, relief })` (mesmos valores daqui).
  */
-export const IslandBase: React.FC<{ seed?: number; radius?: number; depth?: number; relief?: number; top?: Stop[]; side?: Stop[] }> = ({
+export const IslandBase: React.FC<IslandCfg & { depth?: number; top?: Stop[] }> = ({
   seed = 3, radius = 6, depth = 2.6, relief = 0.6,
   top = [[0, "#6e8f4e"], [0.5, "#8fae5c"], [0.85, "#b7b06a"], [1, "#c9b98a"]],
-  side = [[0, "#3a2a22"], [0.5, "#6b4a35"], [0.85, "#8a6446"], [1, "#6e8f4e"]],
 }) => {
   const ground = useMemo(() => {
-    // topo: um plano circular subdividido deformado em Y (borda presa para fechar com a lateral)
-    const p = new PlaneGeometry(radius * 2, radius * 2, 28, 28).toNonIndexed();
+    const p = new PlaneGeometry(radius * 2, radius * 2, 30, 30).toNonIndexed();
     p.rotateX(-Math.PI / 2);
     const pos = p.attributes.position;
-    const cache = new Map<string, number>();
     const v = new Vector3();
     for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i);
-      const d = Math.hypot(v.x, v.z);
-      const s = Math.min(1, radius / (d || 1));
-      // projeta o quadrado no disco
+      const s = Math.min(1, radius / (Math.hypot(v.x, v.z) || 1)); // projeta o quadrado no disco
       v.x *= s; v.z *= s;
-      const key = `${v.x.toFixed(3)},${v.z.toFixed(3)}`;
-      let h = cache.get(key);
-      if (h === undefined) {
-        const edge = Math.max(0, 1 - Math.pow(Math.hypot(v.x, v.z) / radius, 3));
-        h = (noise3(v.x * 0.35, 0, v.z * 0.35, seed) * 0.5 + 0.5) * relief * edge;
-        cache.set(key, h);
-      }
-      pos.setXYZ(i, v.x, h, v.z);
+      pos.setXYZ(i, v.x, islandHeight(v.x, v.z, { seed, radius, relief }), v.z);
     }
     pos.needsUpdate = true;
     p.computeVertexNormals();
     return gradientColors(p, top, { seed, jitter: 0.022, by: "y" });
   }, [seed, radius, relief, top]);
-  const cliff = useMemo(() => {
-    const g = new CylinderGeometry(radius, radius * 0.55, depth, 22, 4, true);
-    const f = facet(g, seed + 5, 0.06, "radial", 1.1);
-    return gradientColors(f, side, { seed, jitter: 0.05, by: "y" });
-  }, [seed, radius, depth, side]);
-  const bottom = useMemo(() => gradientColors(facet(new ConeGeometry(radius * 0.55, depth * 0.8, 14, 2), seed + 9, 0.1), [[0, "#2a1e18"], [1, "#3a2a22"]], { seed }), [seed, radius, depth]);
+  // camadas do corte (alturas relativas à profundidade total)
+  const grassH = depth * 0.1, dirtH = depth * 0.42, rockH = depth * 0.62;
+  const grass = useMemo(() => gradientColors(facet(new CylinderGeometry(radius, radius * 0.97, grassH, 30, 1, true), seed + 1, 0.025, "radial", 1.4), [[0, "#4f6e38"], [1, "#6e8f4e"]], { seed, jitter: 0.04 }), [seed, radius, grassH]);
+  const dirt = useMemo(() => gradientColors(facet(new CylinderGeometry(radius * 0.97, radius * 0.76, dirtH, 26, 3, true), seed + 5, 0.06, "radial", 1.1), [[0, "#4e3628"], [0.6, "#6b4a35"], [1, "#7d5a40"]], { seed, jitter: 0.05 }), [seed, radius, dirtH]);
+  const rock = useMemo(() => gradientColors(facet(new ConeGeometry(radius * 0.8, rockH, 16, 3, false), seed + 9, 0.08, "radial", 1.2), [[0, "#6a6672"], [0.55, "#9a94a0"], [1, "#bdb5bf"]], { seed, jitter: 0.06 }), [seed, radius, rockH]);
   return (
     <group>
       <mesh geometry={ground} receiveShadow castShadow><Matte /></mesh>
-      <mesh geometry={cliff} position={[0, -depth / 2, 0]} receiveShadow castShadow><Matte /></mesh>
-      <mesh geometry={bottom} position={[0, -depth - depth * 0.4, 0]} rotation={[Math.PI, 0, 0]} castShadow><Matte /></mesh>
+      <mesh geometry={grass} position={[0, -grassH / 2, 0]} receiveShadow castShadow><Matte /></mesh>
+      <mesh geometry={dirt} position={[0, -grassH - dirtH / 2, 0]} receiveShadow castShadow><Matte /></mesh>
+      <mesh geometry={rock} position={[0, -grassH - dirtH - rockH / 2, 0]} rotation={[Math.PI, 0, 0]} castShadow><Matte /></mesh>
+    </group>
+  );
+};
+
+/**
+ * Fogueira: pedras em anel + toras + chamas facetadas emissivas com tremulação por frame
+ * + PointLight quente (luz local para o contraste quente × frio).
+ */
+export const Campfire: React.FC<{ position?: [number, number, number]; scale?: number; seed?: number; light?: number }> = ({ position = [0, 0, 0], scale = 1, seed = 1, light = 6 }) => {
+  const frame = useCurrentFrame();
+  const flick = 0.85 + Math.sin(frame * 0.9 + seed) * 0.08 + Math.sin(frame * 2.3) * 0.07;
+  const stones = useMemo(() => Array.from({ length: 8 }, (_, i) => gradientColors(facet(new DodecahedronGeometry(1, 0), seed * 17 + i, 0.2), [[0, "#5d5852"], [1, "#8a837a"]], { seed: i })), [seed]);
+  const flame = useMemo(() => [0, 1, 2].map((i) => facet(new ConeGeometry(0.18 - i * 0.04, 0.55 - i * 0.12, 5, 2), seed + i, 0.15)), [seed]);
+  return (
+    <group position={position} scale={scale}>
+      {stones.map((g, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        return <mesh key={i} geometry={g} position={[Math.cos(a) * 0.38, 0.05, Math.sin(a) * 0.38]} scale={[0.12, 0.08, 0.1]} castShadow receiveShadow><Matte /></mesh>;
+      })}
+      {[0, 1.2, 2.3].map((r, i) => (
+        <mesh key={i} position={[0, 0.07, 0]} rotation={[0, r, Math.PI / 2 - 0.25]} castShadow><cylinderGeometry args={[0.05, 0.06, 0.6, 5]} /><meshStandardMaterial flatShading color="#5a3a26" roughness={0.9} metalness={0} /></mesh>
+      ))}
+      {flame.map((g, i) => (
+        <mesh key={i} geometry={g} position={[0, 0.3 + i * 0.05, 0]} scale={[1, flick * (1 - i * 0.1), 1]} rotation={[0, frame * 0.05 * (i + 1), 0]}>
+          <meshStandardMaterial flatShading color={["#ff8a2a", "#ffb547", "#fff0b0"][i]} emissive={["#ff6a1a", "#ff9a30", "#ffe08a"][i]} emissiveIntensity={1.6} roughness={0.8} metalness={0} />
+        </mesh>
+      ))}
+      <pointLight position={[0, 0.6, 0]} color="#ff9a4a" intensity={light * flick} distance={5} decay={2} />
     </group>
   );
 };
@@ -295,7 +337,7 @@ export const Water: React.FC<{ size?: number; seg?: number; color?: string; posi
  * `extent` = meia-largura da área que recebe sombra (u3d). Ajuste à cena para não serrilhar.
  */
 export const DioramaLights: React.FC<{ sky?: string; ground?: string; sun?: string; elevationDeg?: number; azimuthDeg?: number; intensity?: number; extent?: number; rim?: string }> = ({
-  sky = "#ffe6c4", ground = "#3a3550", sun = "#fff1d6", elevationDeg = 45, azimuthDeg = 35, intensity = 2.4, extent = 10, rim = "#a9c6ff",
+  sky = "#aab6dc", ground = "#463c62", sun = "#ffd6a0", elevationDeg = 45, azimuthDeg = 35, intensity = 2.4, extent = 10, rim = "#a9c6ff",
 }) => {
   const el = (Math.min(55, Math.max(35, elevationDeg)) * Math.PI) / 180;
   const az = (azimuthDeg * Math.PI) / 180;
@@ -325,8 +367,9 @@ export const Atmosphere: React.FC<{ color: string; density?: number }> = ({ colo
 
 /** Paletas prontas (sem RGB puro). */
 export const PALETTES = {
-  porDoSol: { bg: "#f2b49a", sky: "#ffd9b0", ground: "#4b3a5a", sun: "#ffe0b8", rim: "#9fb6ff" },
-  pastel: { bg: "#cfe3e8", sky: "#fff4e0", ground: "#6a7a96", sun: "#fff6e6", rim: "#c6d8ff" },
-  deserto: { bg: "#e9c99a", sky: "#fff0d2", ground: "#5a4436", sun: "#ffe6bf", rim: "#b0c4ff" },
-  noite: { bg: "#232a4a", sky: "#7f8fd6", ground: "#141428", sun: "#c9d4ff", rim: "#ffb27a" },
+  // Contraste quente × frio: sol (key) quente → céu/chão da Hemisphere frios, e vice-versa à noite.
+  porDoSol: { bg: "#f0b49c", sky: "#a9b4dc", ground: "#4b3a5a", sun: "#ffcf9a", rim: "#9fb6ff" },
+  pastel: { bg: "#cfe3e8", sky: "#b8c8e6", ground: "#5a6488", sun: "#fff0d6", rim: "#c6d8ff" },
+  deserto: { bg: "#e9c99a", sky: "#a8b8dc", ground: "#4a4060", sun: "#ffdcaa", rim: "#b0c4ff" },
+  noite: { bg: "#232a4a", sky: "#4a3a3a", ground: "#141428", sun: "#b9c8ff", rim: "#ffb27a" },
 } as const;
