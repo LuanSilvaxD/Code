@@ -1,3 +1,4 @@
+import { DioramaTest } from "./lowpoly-test/DioramaTest";
 import { DaviSheet } from "./DaviSheet";
 import { Composition } from "remotion";
 import { MainSequence } from "./MainSequence";
@@ -9,6 +10,7 @@ import { DURATION } from "./utils/timing";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="LowpolyTest" component={DioramaTest} durationInFrames={150} fps={30} width={1080} height={1920} />
       <Composition id="DaviSheet" component={DaviSheet} durationInFrames={1} fps={30} width={1920} height={1680} />
       <Composition id="ProblemResolveVideo" component={MainSequence} durationInFrames={DURATION} fps={30} width={1080} height={1920} />
       <Composition id="CapaVertical" component={Thumbnail} durationInFrames={DURATION} fps={30} width={1080} height={1920} defaultProps={{ layout: "vertical" as const }} />

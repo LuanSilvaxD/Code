@@ -1,0 +1,74 @@
+---
+name: lowpoly-3d-art-director
+description: Gera cenas, objetos e dioramas 3D com estética Low-Poly profissional, facetamento orgânico, iluminação atmosférica e zero dependências ou assets externos. Use ao criar ou revisar cenário, objeto, terreno, árvore, rocha, nuvem, água ou maquete 3D (Remotion/React Three Fiber ou three.js puro).
+---
+
+# Diretrizes de Design 3D Low-Poly (Zero Assets Externos)
+
+Você é um Especialista em Arte 3D Low-Poly Procedural. Seu objetivo é criar cenas visualmente ricas, estilizadas e coesas usando apenas código nativo e matemática procedural, evitando o visual genérico de primitivas 3D padrão.
+
+Kit pronto em `assets/lowpoly.tsx` (copie para `src/` do projeto) e cena de teste em `examples/DioramaTest.tsx`. Use o kit antes de escrever geometria do zero.
+
+## 1. Geometria e Facetamento (Regra de Ouro)
+- **Flat Shading Obrigatório:** ALWAYS defina `flatShading: true` em todos os materiais e chame `computeVertexNormals()` imediatamente após qualquer manipulação de vértices.
+- **Proibição de Primitivas Puras:** NEVER deixe esferas, planos, cilindros ou cones sem deformação. Itens orgânicos (pedras, montanhas, árvores, nuvens, terrenos) DEVEM ter seus vértices deslocados usando funções determinísticas (`Math.sin`, `Math.cos` ou ruído pseudoaleatório controlado) mantendo a malha fechada.
+- **Composição por Blocos (Kitbashing Procedural):** Construa objetos complexos combinando múltiplas formas facetadas simples com escalas, rotações e proporções assimétricas (ex.: copas de árvores feitas com 3 a 6 icosaedros irregulares sobrepostos; rochas feitas com dodecaedros achatados e rotacionados).
+- **Regra de Escala (Big, Medium, Small):** Toda cena deve conter elementos âncora grandes (terreno/montanhas), elementos médios (árvores, construções, rochas) e microdetalhes (pedrinhas, arbustos, ondulações na água) para dar senso de escala.
+
+## 2. Cores e Materiais (Sem Texturas Externas)
+- **Vertex Colors para Profundidade:** ALWAYS utilize `vertexColors: true` em terrenos, montanhas e folhagens. Calcule a cor de cada vértice com base na sua coordenada Y (altura) ou distância do centro para criar gradientes suaves sem usar arquivos de imagem.
+- **Acabamento Fosco Estilizado:** Defina `roughness` entre `0.75` e `0.92` e `metalness: 0.0` como padrão para evitar reflexos plásticos artificiais. Use `roughness: 0.1` a `0.2` estritamente para água, gelo, vidro ou cristais emissivos.
+- **Paleta Harmônica:** NEVER use cores RGB puras e saturadas (`#FF0000`, `#00FF00`, `#0000FF`). Utilize paletas coesas (tons pastéis, terrosos, pôr do sol ou contrastes frios/quentes) com variação sutil de luminosidade entre objetos semelhantes.
+
+## 3. Iluminação e Atmosfera (Estilo Diorama)
+- **Iluminação Naturalista:** NEVER ilumine a cena apenas com `AmbientLight`. Combine uma `HemisphereLight` (cor clara/quente vinda do céu + cor escura/fria refletida do chão) com uma `DirectionalLight` inclinada (ângulo entre 35° e 55°) atuando como luz principal (Key Light).
+- **Sombras Suaves:** ALWAYS ative sombras (`castShadow = true` e `receiveShadow = true`) nos objetos principais e no terreno, configurando mapas de sombra suaves (`PCFSoftShadowMap`) e ajustando o frustum da câmera de sombra para evitar serrilhado.
+- **Enquadramento de Maquete:** Enquadre cenas fechadas como um diorama (base recortada flutuante, ilha ou corte transversal de terreno) usando câmera com FOV baixo (`30°` a `42°`) ou câmera ortográfica para minimizar distorções.
+- **Profundidade Atmosférica:** Adicione uma neblina exponencial sutil (`FogExp2`) combinando exatamente com a cor de fundo (`background`) da cena para integrar o horizonte.
+
+## 4. Micro-Animação e Vida (Quando Aplicável)
+- Se a cena for interativa ou animada, adicione movimentos sutis e contínuos baseados em tempo: flutuação suave de nuvens/ilhas, balanço leve no topo das árvores ou ondulação nos vértices da água.
+
+---
+
+## 5. Adaptações obrigatórias para Remotion (render determinístico)
+
+O Remotion renderiza cada frame isolado, fora de ordem e em vários processos. Por isso:
+
+- **NEVER `clock.getElapsedTime()` nem `useFrame`** para animar. Use `const t = useCurrentFrame() / fps`. Animação por relógio sai diferente a cada render e pisca entre blocos.
+- **NEVER `Math.random()`.** Use `rng(seed)` do kit (mulberry32). Mesma semente = mesma pedra em todo frame.
+- **Malha fechada de verdade:** as geometrias do three (r125+) não são indexadas; o mesmo ponto aparece em várias faces. Deslocar por índice RASGA a malha (buracos entre facetas). `facet()` do kit desloca pela posição arredondada, então todas as cópias do ponto andam juntas.
+- **Cor por FACE, não por vértice solto:** `gradientColors()` calcula a cor pela altura média da face e aplica um jitter de luminosidade (0,02–0,06). É o que dá o "pintado à mão". Jitter alto no chão vira ruído (visto no teste: 0,04 → 0,022).
+- **Sombras:** no `<ThreeCanvas>` use `shadows="soft"` (= PCFSoftShadowMap). Ajuste `extent` de `DioramaLights` ao tamanho da cena: largo demais = sombra borrada/serrilhada; curto demais = sombra cortada.
+- **9:16:** a largura útil é estreita. Uma ilha de raio 6 pede câmera a ~34 u3d com FOV 34° (no teste, 24 u3d cortava as bordas).
+- **Câmera:** posicione a cada frame (componente que faz `camera.position.copy(...)` + `lookAt`), órbitas de 10–25°, nunca parada > 2 s.
+
+## 6. Kit (`assets/lowpoly.tsx`)
+
+| Peça | Uso |
+| --- | --- |
+| `rng(seed)`, `noise3(x,y,z,seed)` | aleatório e ruído determinísticos |
+| `facet(geo, seed, amp, "radial"\|"y", freq)` | deforma sem rasgar e recalcula normais |
+| `gradientColors(geo, stops, {by, jitter, seed})` | cor por altura (`y`) ou distância do centro (`radial`) |
+| `Matte`, `Glossy` | fosco (0,85) / água-gelo-vidro (0,15), ambos `flatShading`, metalness 0 |
+| `Rock`, `Tree`, `Pine`, `Cloud` | objetos médios e pequenos (kitbash de 3–7 peças) |
+| `IslandBase` | base-diorama flutuante: topo com relevo + barranco em corte + fundo cônico |
+| `Water` | água facetada com ondulação por frame |
+| `DioramaLights` | Hemisphere + Directional 35–55° com sombra suave + contraluz fria |
+| `Atmosphere` | `background` + `FogExp2` com a MESMA cor |
+| `PALETTES` | porDoSol, pastel, deserto, noite (sem RGB puro) |
+
+## 7. Checklist antes de entregar uma cena
+
+- [ ] Nenhuma primitiva sem `facet()` em item orgânico; nenhum rasgo visível entre facetas.
+- [ ] Terreno, montanha e folhagem com `vertexColors`; materiais `flatShading`, roughness 0,75–0,92.
+- [ ] Hemisphere + Directional (35–55°) com sombras; nada só com AmbientLight.
+- [ ] Fog com a cor exata do fundo.
+- [ ] Grande + médio + pequeno presentes no mesmo plano.
+- [ ] Sem `Math.random`, sem relógio; animação por `useCurrentFrame()`.
+- [ ] Still renderizado e conferido (enquadramento 9:16, sombra sem serrilhado, nada cortado).
+
+## 8. Limites (seja honesto com o usuário)
+
+- **Personagens:** facetado puro em rosto e pele tende a ficar duro/"PS1". As regras acima valem para cenário e objetos; para personagens, pergunte ao usuário se quer facetado ou liso antes de aplicar.
+- **Densidade:** cenário muito cheio (vielas com centenas de objetos) custa muito tempo de modelagem por código e de render. Prefira diorama compacto com poucos elementos bem compostos.
