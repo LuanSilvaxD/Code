@@ -396,12 +396,21 @@ export const Cottage: React.FC<{ x: number; z: number; rot?: number; groundAt: (
  *   base rochosa cônica. Malhas não-indexadas → transição dura entre faces e entre camadas.
  * Aterre os objetos com `islandHeight(x, z, { seed, radius, relief })` (mesmos valores daqui).
  */
-export const IslandBase: React.FC<IslandCfg & { depth?: number; top?: Stop[]; sand?: string; wet?: string }> = ({
-  seed = 3, radius = 6, depth = 2.6, relief = 0.6, basins = [], sand = "#cdb688", wet = "#5f4b3c",
-  top = [[0, "#6e8f4e"], [0.5, "#8fae5c"], [0.85, "#b7b06a"], [1, "#c9b98a"]],
+export const IslandBase: React.FC<IslandCfg & {
+  depth?: number; top?: Stop[]; sand?: string; wet?: string; segments?: number;
+  /** relevo próprio (ex.: vale com morros e riacho). Deve valer ~0 na borda (raio) para casar com a faixa de grama. */
+  heightAt?: (x: number, z: number) => number;
+  /** margens próprias (ex.: ao longo de um riacho): "wet" | "sand" | null por ponto */
+  marginAt?: (x: number, z: number) => "wet" | "sand" | null;
+  band?: Stop[];
+}> = ({
+  seed = 3, radius = 6, depth = 2.6, relief = 0.6, basins = [], sand = "#cdb688", wet = "#5f4b3c", segments,
+  top = [[0, "#6e8f4e"], [0.5, "#8fae5c"], [0.85, "#b7b06a"], [1, "#c9b98a"]], heightAt, marginAt,
+  band = [[0, "#4f6e38"], [1, "#6e8f4e"]],
 }) => {
   const ground = useMemo(() => {
-    const p = new PlaneGeometry(radius * 2, radius * 2, 30, 30).toNonIndexed();
+    const seg = segments ?? Math.round(30 * Math.max(1, radius / 6));
+    const p = new PlaneGeometry(radius * 2, radius * 2, seg, seg).toNonIndexed();
     p.rotateX(-Math.PI / 2);
     const pos = p.attributes.position;
     const v = new Vector3();
@@ -409,12 +418,27 @@ export const IslandBase: React.FC<IslandCfg & { depth?: number; top?: Stop[]; sa
       v.fromBufferAttribute(pos, i);
       const s = Math.min(1, radius / (Math.hypot(v.x, v.z) || 1)); // projeta o quadrado no disco
       v.x *= s; v.z *= s;
-      pos.setXYZ(i, v.x, islandHeight(v.x, v.z, { seed, radius, relief, basins }), v.z);
+      pos.setXYZ(i, v.x, heightAt ? heightAt(v.x, v.z) : islandHeight(v.x, v.z, { seed, radius, relief, basins }), v.z);
     }
     pos.needsUpdate = true;
     p.computeVertexNormals();
     const g = gradientColors(p, top, { seed, jitter: 0.022, by: "y" });
     // margens das bacias: fundo em terra úmida, anel de areia na borda (cor por FACE)
+    if (marginAt) {
+      const col = g.attributes.color;
+      const r = rng(seed + 51);
+      const c = new Color();
+      for (let i = 0; i < pos.count; i += 3) {
+        const cx = (pos.getX(i) + pos.getX(i + 1) + pos.getX(i + 2)) / 3;
+        const cz = (pos.getZ(i) + pos.getZ(i + 1) + pos.getZ(i + 2)) / 3;
+        const m = marginAt(cx, cz);
+        if (m) {
+          c.set(m === "wet" ? wet : sand).offsetHSL(0, 0, (r() - 0.5) * 0.06);
+          for (let k = 0; k < 3; k++) col.setXYZ(i + k, c.r, c.g, c.b);
+        }
+      }
+      col.needsUpdate = true;
+    }
     if (basins.length) {
       const col = g.attributes.color;
       const r = rng(seed + 50);
@@ -434,10 +458,10 @@ export const IslandBase: React.FC<IslandCfg & { depth?: number; top?: Stop[]; sa
       col.needsUpdate = true;
     }
     return g;
-  }, [seed, radius, relief, top, basins, sand, wet]);
+  }, [seed, radius, relief, top, basins, sand, wet, heightAt, marginAt, segments]);
   // camadas do corte (alturas relativas à profundidade total)
   const grassH = depth * 0.1, dirtH = depth * 0.42, rockH = depth * 0.62;
-  const grass = useMemo(() => gradientColors(facet(new CylinderGeometry(radius, radius * 0.97, grassH, 30, 1, true), seed + 1, 0.025, "radial", 1.4), [[0, "#4f6e38"], [1, "#6e8f4e"]], { seed, jitter: 0.04 }), [seed, radius, grassH]);
+  const grass = useMemo(() => gradientColors(facet(new CylinderGeometry(radius, radius * 0.97, grassH, 30, 1, true), seed + 1, 0.025, "radial", 1.4), band, { seed, jitter: 0.04 }), [seed, radius, grassH, band]);
   const dirt = useMemo(() => gradientColors(facet(new CylinderGeometry(radius * 0.97, radius * 0.76, dirtH, 26, 3, true), seed + 5, 0.06, "radial", 1.1), [[0, "#4e3628"], [0.6, "#6b4a35"], [1, "#7d5a40"]], { seed, jitter: 0.05 }), [seed, radius, dirtH]);
   const rock = useMemo(() => gradientColors(facet(new ConeGeometry(radius * 0.8, rockH, 16, 3, false), seed + 9, 0.08, "radial", 1.2), [[0, "#6a6672"], [0.55, "#9a94a0"], [1, "#bdb5bf"]], { seed, jitter: 0.06 }), [seed, radius, rockH]);
   return (
@@ -573,6 +597,8 @@ export const Atmosphere: React.FC<{ color: string; zenith: string; mid?: string;
 /** Paletas prontas (sem RGB puro). */
 export const PALETTES = {
   // Contraste quente × frio: sol (key) quente → céu/chão da Hemisphere frios, e vice-versa à noite.
+  // fim de tarde dourado (Bíblia em 3D): horizonte âmbar, alto azul-ardósia
+  dourado: { bg: "#e7a874", zenith: "#3c4a82", mid: "#c98a7c", sky: "#9fb0d8", ground: "#463a58", sun: "#ffc98a", rim: "#a8bcff" },
   porDoSol: { bg: "#f0b49c", zenith: "#5e6aa8", mid: "#c99aa8", sky: "#a9b4dc", ground: "#4b3a5a", sun: "#ffcf9a", rim: "#9fb6ff" },
   pastel: { bg: "#e6eef0", zenith: "#7fa6cf", mid: "#b9d3e4", sky: "#b8c8e6", ground: "#5a6488", sun: "#fff0d6", rim: "#c6d8ff" },
   deserto: { bg: "#efd2a2", zenith: "#6f8fc2", mid: "#d8c0a6", sky: "#a8b8dc", ground: "#4a4060", sun: "#ffdcaa", rim: "#b0c4ff" },

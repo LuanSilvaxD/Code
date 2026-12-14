@@ -1,3 +1,4 @@
+import { DaviSheet2 } from "./DaviSheet2";
 import { CharacterTest } from "./lowpoly-test/CharacterTest";
 import { DioramaTest } from "./lowpoly-test/DioramaTest";
 import { DaviSheet } from "./DaviSheet";
@@ -11,6 +12,7 @@ import { DURATION } from "./utils/timing";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="DaviSheet2" component={DaviSheet2} durationInFrames={1} fps={30} width={1920} height={2580} />
       <Composition id="CharacterTest" component={CharacterTest} durationInFrames={2} fps={30} width={1080} height={1920} />
       <Composition id="LowpolyTest" component={DioramaTest} durationInFrames={150} fps={30} width={1080} height={1920} />
       <Composition id="DaviSheet" component={DaviSheet} durationInFrames={1} fps={30} width={1920} height={1680} />

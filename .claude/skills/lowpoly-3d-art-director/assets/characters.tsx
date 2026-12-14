@@ -72,6 +72,8 @@ export type Look = {
   cloak?: string; // capa (undefined = sem capa)
   cloakTrim?: string; // borda contrastante
   armor?: string; // peitoral + ombreiras de metal
+  scales?: boolean; // escamas de metal sobre o peitoral (couraça de escamas)
+  armorFit?: number; // 1 = sob medida; >1 = armadura/elmo GRANDES demais (sobram e o elmo cai nos olhos)
   shield?: string; // escudo no braço esquerdo (metal)
   prop?: Prop;
   propColor?: string;
@@ -109,20 +111,35 @@ const BROWS: Record<Emotion, { rot: number; y: number }> = {
 };
 
 const Head: React.FC<{ look: Look; emotion: Emotion; seed: number }> = ({ look, emotion, seed }) => {
+  const fit = look.armorFit ?? 1;
   const skull = useMemo(() => facet(new IcosahedronGeometry(0.17, 2), seed, 0.025), [seed]);
   const nose = useMemo(() => new ConeGeometry(0.032, 0.075, 4, 1), []);
   const hairBlobs = useMemo(() => {
     const r = rng(seed + 3);
     const st = look.hairStyle ?? "curto";
     if (st === "careca") return [];
-    const n = st === "cacheado" ? 9 : st === "longo" ? 7 : 5;
+    if (st === "cacheado") {
+      // touca de cachos colada no crânio (distribuição esférica no topo/trás), sem "orelhas" laterais
+      const out: { geo: any; p: [number, number, number]; s: number }[] = [];
+      let k = 0;
+      for (const [pol, cnt] of [[0.15, 1], [0.55, 7], [0.95, 9], [1.3, 8]] as const) {
+        for (let j = 0; j < cnt; j++) {
+          const az = (j / cnt) * Math.PI * 2 + pol * 1.7;
+          const p: [number, number, number] = [Math.sin(pol) * Math.sin(az) * 0.158, 0.02 + Math.cos(pol) * 0.158, Math.sin(pol) * Math.cos(az) * 0.15 - 0.012];
+          if (p[2] > 0.05 && p[1] < 0.115) continue; // testa e rosto livres
+          out.push({ geo: facet(new DodecahedronGeometry(1, 0), seed * 5 + k++, 0.15), p, s: 0.052 + r() * 0.014 });
+        }
+      }
+      return out;
+    }
+    const n = st === "longo" ? 7 : 5;
     return Array.from({ length: n }, (_, i) => {
       const a = (i / n) * Math.PI * 2;
       const back = st === "longo" && i % 2 === 0;
       return {
         geo: facet(new DodecahedronGeometry(1, 0), seed * 5 + i, 0.15),
         p: [Math.cos(a) * 0.12, 0.09 + r() * 0.04 - (back ? 0.12 : 0), Math.sin(a) * 0.1 - 0.03 - (back ? 0.04 : 0)] as [number, number, number],
-        s: st === "cacheado" ? 0.075 + r() * 0.02 : 0.085 + r() * 0.025,
+        s: 0.085 + r() * 0.025,
       };
     }).filter((b) => b.p[2] < 0.08 || b.p[1] > 0.13); // não cobre o rosto
   }, [seed, look.hairStyle]);
@@ -182,7 +199,7 @@ const Head: React.FC<{ look: Look; emotion: Emotion; seed: number }> = ({ look, 
         </group>
       )}
       {hw === "elmo" && (
-        <group>
+        <group scale={fit} position={[0, -(fit - 1) * 0.28, 0]}>
           <mesh position={[0, 0.06, 0]} scale={[1.12, 0.95, 1.12]} castShadow><sphereGeometry args={[0.17, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2]} /><Metal color={hc} /></mesh>
           <mesh position={[0, 0.06, 0]} castShadow><cylinderGeometry args={[0.2, 0.2, 0.03, 10, 1, true]} /><Metal color={hc} roughness={0.36} /></mesh>
           {[-1, 1].map((sx) => <mesh key={sx} position={[sx * 0.16, -0.04, 0.05]} rotation={[0, sx * 0.4, 0]} castShadow><boxGeometry args={[0.025, 0.14, 0.1]} /><Metal color={hc} /></mesh>)}
@@ -334,10 +351,16 @@ export const Character: React.FC<{ look: Look; pose?: Pose; emotion?: Emotion; s
           <mesh position={[0, 0.94, 0]} scale={[1, 1, 0.74]} castShadow><cylinderGeometry args={[0.182 * bw, 0.186 * bw, 0.06, 8, 1]} /><Organic color={look.belt} /></mesh>
           <mesh position={[0, 0.94, 0.135]} castShadow><boxGeometry args={[0.06, 0.07, 0.02]} /><Metal color="#b8954a" /></mesh>
           {look.armor && (
-            <>
+            <group scale={look.armorFit ?? 1} position={[0, -((look.armorFit ?? 1) - 1) * 1.05, 0]}>
               <mesh position={[0, 1.18, 0.005]} scale={[1, 1, 0.74]} castShadow><cylinderGeometry args={[0.215 * bw, 0.19 * bw, 0.38, 8, 2]} /><Metal color={look.armor} /></mesh>
+              {look.scales && Array.from({ length: 5 }, (_, row) => Array.from({ length: 9 }, (_, k) => {
+                const a = -1.25 + (k + (row % 2) * 0.5) * (2.5 / 9);
+                const y = 1.04 + row * 0.07;
+                const rr = (0.222 - row * 0.002) * bw;
+                return <mesh key={`${row}-${k}`} position={[Math.sin(a) * rr, y, Math.cos(a) * rr * 0.74]} rotation={[0.35, a, 0]} scale={[0.034 * bw, 0.04, 0.012]} castShadow><octahedronGeometry args={[1, 0]} /><Metal color={look.armor as string} roughness={0.3} /></mesh>;
+              }))}
               {[-1, 1].map((sx) => <mesh key={sx} position={[sx * 0.22 * bw, 1.4, 0]} rotation={[0, 0, sx * -0.5]} scale={[1, 0.6, 1]} castShadow><icosahedronGeometry args={[0.095 * bw, 0]} /><Metal color={look.armor as string} /></mesh>)}
-            </>
+            </group>
           )}
         </group>
         {look.cloak && <Cloak color={look.cloak} trim={look.cloakTrim ?? "#c9a24a"} w={bw} sway={Math.sin(t * 1.3) * 0.03} />}
