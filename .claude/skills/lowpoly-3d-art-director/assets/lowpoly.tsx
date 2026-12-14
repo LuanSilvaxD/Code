@@ -186,7 +186,7 @@ export const Matte: React.FC<{ color?: string; vc?: boolean; emissive?: string; 
 
 /** Água, gelo, vidro, cristal: a ÚNICA exceção de roughness baixo. */
 export const Glossy: React.FC<{ color: string; opacity?: number; emissive?: string; emissiveIntensity?: number }> = ({ color, opacity = 0.85, emissive, emissiveIntensity = 0 }) => (
-  <meshStandardMaterial flatShading color={color} roughness={0.1} metalness={0} transparent={opacity < 1} opacity={opacity} emissive={emissive ?? "#000000"} emissiveIntensity={emissiveIntensity} />
+  <meshStandardMaterial flatShading color={color} roughness={0.1} metalness={0.1} transparent={opacity < 1} opacity={opacity} emissive={emissive ?? "#000000"} emissiveIntensity={emissiveIntensity} />
 );
 
 /* ------------------------------------------------------------------ objetos */

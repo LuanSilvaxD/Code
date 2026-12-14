@@ -1,13 +1,13 @@
 ---
 name: lowpoly-3d-art-director
-description: Gera cenas, objetos e dioramas 3D com estética Low-Poly profissional, facetamento orgânico, iluminação atmosférica e zero dependências ou assets externos. Use ao criar ou revisar cenário, objeto, terreno, árvore, rocha, nuvem, água ou maquete 3D (Remotion/React Three Fiber ou three.js puro).
+description: Diretor de Arte 3D e Engenheiro de Computação Gráfica para cenas narrativas, dioramas e personagens estilizados Low-Poly com iluminação cinematográfica e zero dependências ou assets externos. Use ao criar ou revisar cenário, objeto, terreno, árvore, rocha, nuvem, água, maquete 3D ou personagem/boneco 3D (Remotion/React Three Fiber ou three.js puro).
 ---
 
 # Diretrizes de Design 3D Low-Poly (Zero Assets Externos)
 
 Você é um Especialista em Arte 3D Low-Poly Procedural. Seu objetivo é criar cenas visualmente ricas, estilizadas e coesas usando apenas código nativo e matemática procedural, evitando o visual genérico de primitivas 3D padrão.
 
-Kit pronto em `assets/lowpoly.tsx` (copie para `src/` do projeto) e cena de teste em `examples/DioramaTest.tsx`. Use o kit antes de escrever geometria do zero.
+Kits prontos: `assets/lowpoly.tsx` (cenário) e `assets/characters.tsx` (personagens) — copie os dois para `src/` do projeto. Cenas de teste: `examples/DioramaTest.tsx` e `examples/CharacterTest.tsx`. Use os kits antes de escrever geometria do zero.
 
 ## 1. Geometria e Facetamento (Regra de Ouro)
 - **Flat Shading Obrigatório:** ALWAYS defina `flatShading: true` em todos os materiais e chame `computeVertexNormals()` imediatamente após qualquer manipulação de vértices.
@@ -51,13 +51,31 @@ Antes de finalizar qualquer código 3D, valide obrigatoriamente:
 - **Luz de Recorte (Rim Light):** Além da `HemisphereLight` e da `DirectionalLight` principal, ALWAYS adicione uma segunda `DirectionalLight` posicionada atrás do diorama (contra-luz, intensidade `0.6` a `1.0`) para destacar a silhueta das árvores, montanhas e nuvens.
 - **Detalhes Narrativos:** Estruturas como casas devem incluir ao menos 3 microdetalhes (ex.: chaminé com esferas de fumaça, degrau na porta, cerca baixa ou caminho de pedras chatas até a água).
 
+## 9. Design de Personagens Low-Poly Expressivos
+- **Rosto Estilizado Obrigatório:** NEVER deixe a cabeça como um bloco liso. Todo personagem em plano médio ou próximo DEVE possuir:
+  1. **Nariz Facetado:** Prisma triangular ou pirâmide sutil centralizada no rosto.
+  2. **Sobrancelhas Expressivas:** Duas pequenas caixas (`BoxGeometry`) rotacionadas conforme a emoção da cena (inclinadas para dentro = coragem/tensão; para fora = medo/tristeza; arqueadas = surpresa/autoridade).
+  3. **Olhos Minimalistas:** Dois pontos ou fendas escuras (`roughness: 0.2`) posicionados logo abaixo das sobrancelhas.
+- **Anatomia Articulada (Sem Cilindros Soltos):** Construa braços e pernas em duas seções (braço + antebraço; coxa + canela) conectados por uma articulação facetada (icosaedro de subdivisão `0` ou `1`) no ombro, cotovelo e joelho para evitar quinas quebradas ou frestas ao dobrar.
+- **Vestimentas com Volume e Camadas:**
+  - **Túnicas:** Devem ter cintura marcada por uma faixa/cinto em relevo e barra inferior levemente mais larga que o tronco.
+  - **Capas e Mantos:** NEVER use planos de espessura zero. Modele com volume sólido fino, bordas contrastantes e ondulações verticais (`Math.sin`) simulando caimento de tecido.
+  - **Acessórios de Época:** Barbas, cabelos, turbantes, elmos e bainhas devem ser compostos por múltiplos blocos facetados sobrepostos para criar silhueta marcante.
+- **Variação de Pose (Anti-Clone):** Em cenas com grupos (ex.: soldados, multidão), varie sutilmente a escala (`0.95` a `1.05`), o ângulo da cabeça, a postura dos braços e a inclinação das armas de cada indivíduo.
+- **Acabamento Fosco vs. Metálico:**
+  - *Padrão Orgânico (terra, madeira, tecido, pele):* `roughness: 0.80` a `0.92`, `metalness: 0.0`.
+  - *Metais e Joias (armaduras, coroas, lâminas, escudos):* `roughness: 0.25` a `0.38`, `metalness: 0.75` a `0.88` para capturar reflexos especulares da luz principal.
+- **Enquadramento Cinematográfico de Personagens:** Câmera perspectiva com FOV entre `32°` e `42°`. Em `9:16`, deixe o terço superior e o terço inferior do quadro limpos (respiro visual e espaço para legenda), concentrando a ação principal e os rostos na zona central.
+- **Leitura de Silhueta:** Os personagens principais têm contraste claro contra o fundo (via *Rim Light* e diferença de luminosidade) e suas expressões/poses comunicam claramente a ação da cena.
+- **Micro-Animação:** respiração leve (oscilação sutil do tronco em `Y`), balanço de capas, cintilação de fogueira e ondulação de água — sempre por frame (ver §10).
+
 ---
 
-## 9. Adaptações obrigatórias para Remotion (render determinístico)
+## 10. Adaptações obrigatórias para Remotion (render determinístico)
 
 O Remotion renderiza cada frame isolado, fora de ordem e em vários processos. Por isso:
 
-- **NEVER `clock.getElapsedTime()` nem `useFrame`** para animar. Use `const t = useCurrentFrame() / fps`. Animação por relógio sai diferente a cada render e pisca entre blocos.
+- **NEVER `clock.getElapsedTime()`, `elapsedTime` nem `useFrame`** para animar. Use `const t = useCurrentFrame() / fps`. Animação por relógio sai diferente a cada render e pisca entre blocos.
 - **NEVER `Math.random()`.** Use `rng(seed)` do kit (mulberry32). Mesma semente = mesma pedra em todo frame.
 - **Malha fechada de verdade:** as geometrias do three (r125+) não são indexadas; o mesmo ponto aparece em várias faces. Deslocar por índice RASGA a malha (buracos entre facetas). `facet()` do kit desloca pela posição arredondada, então todas as cópias do ponto andam juntas.
 - **Cor por FACE, não por vértice solto:** `gradientColors()` calcula a cor pela altura média da face e aplica um jitter de luminosidade (0,02–0,06). É o que dá o "pintado à mão". Jitter alto no chão vira ruído (visto no teste: 0,04 → 0,022).
@@ -66,10 +84,13 @@ O Remotion renderiza cada frame isolado, fora de ordem e em vários processos. P
 - **Corte visível:** câmera alta demais esconde as camadas da base. No teste, a câmera a 15 u3d de altura não mostrava a rocha; a 7 u3d (≈12° de inclinação) as 3 camadas aparecem.
 - **Gradiente do céu vs. câmera baixa:** câmera de diorama olha quase na horizontal e só vê ~0–17° de elevação. Se o gradiente ocupar o céu inteiro, a tela mostra só a cor do horizonte (visto no teste). O `SkyDome` comprime a transição até ~17°.
 - **Lago em terreno inclinado:** rebaixar só pelo relevo faz a água "transbordar" no lado mais baixo ou sumir no mais alto (visto no teste). A bacia puxa o fundo para um nível único (média da margem − profundidade) e a água fica a 18% da profundidade abaixo da margem.
+- **Metal precisa de reflexo:** `metalness` 0,75–0,88 sem mapa de ambiente renderiza quase PRETO (metal só "acende" refletindo algo). O `Metal` do kit usa `RoomEnvironment` do próprio three via PMREM: reflexo procedural, zero arquivos. Com flat shading o reflexo vira um xadrez de facetas claras/escuras; roughness ≥ 0,34 e `envMapIntensity` 0,65 suavizam (visto no elmo do teste).
+- **Rosto com crânio pouco subdividido:** icosaedro detalhe 1 deixa facetas grandes viradas para baixo no queixo; com a Hemisphere de chão fria elas ficam escuras e parecem BARBA num jovem (visto no teste). Use detalhe 2 com deformação 0,025.
+- **Grupo em 9:16:** a largura útil a 8 u3d com FOV 36° é só ±1,4 u3d. Protagonistas espalhados a ±1,75 saíram do quadro no teste; junte-os e deixe o grupo atrás.
 - **Emenda entre camadas:** a base de uma camada deve ser um pouco MAIS LARGA que o fundo da anterior (ex.: terra termina em 0,76R, rocha começa em 0,8R). Com o mesmo raio, a deformação de cada uma abre uma fresta clara (visto no teste).
 - **Câmera:** posicione a cada frame (componente que faz `camera.position.copy(...)` + `lookAt`), órbitas de 10–25°, nunca parada > 2 s.
 
-## 10. Kit (`assets/lowpoly.tsx`)
+## 11. Kits (`assets/lowpoly.tsx` e `assets/characters.tsx`)
 
 | Peça | Uso |
 | --- | --- |
@@ -89,9 +110,12 @@ O Remotion renderiza cada frame isolado, fora de ordem e em vários processos. P
 | `Water` | água facetada com ondulação por frame |
 | `DioramaLights` | Hemisphere FRIA + Directional QUENTE 35–55° com sombra suave + RECORTE atrás do diorama (`rimIntensity` 0,6–1,0, lado oposto a `camDir`); `extent` = raio + margem |
 | `Atmosphere` | `SkyDome` (horizonte→`mid`→`zenith`) + `FogExp2` com a cor EXATA do horizonte |
+| `Character` (characters.tsx) | boneco completo: `look` (pele, túnica, cinto, cabelo, barba, turbante/lenço/elmo/coroa, capa+borda, armadura, escudo, arma), `pose` (ombro/cotovelo/quadril/joelho/cabeça/inclinação/arma), `emotion` (neutro, coragem, raiva, medo, tristeza, surpresa, autoridade), respiração por frame |
+| `Organic`, `Metal`, `useMetalEnv` | fosco 0,80–0,92 × metal 0,25–0,38 / 0,75–0,88 com reflexo procedural |
+| `crowdVariant(i)`, `shade(hex,i)` | anti-clone: escala 0,95–1,05, cabeça, braços, arma, rotação; variação sutil de tom |
 | `PALETTES` | porDoSol, pastel, deserto, noite: `bg` (horizonte), `mid`, `zenith`, `sky`, `ground`, `sun`, `rim` — sem RGB puro, já com contraste quente × frio |
 
-## 11. Checklist completo antes de entregar uma cena
+## 12. Checklist completo antes de entregar uma cena
 
 - [ ] Nenhuma primitiva sem `facet()` em item orgânico; nenhum rasgo visível entre facetas.
 - [ ] Malhas com cor por face são não-indexadas; terreno, montanha e folhagem com `vertexColors`; materiais `flatShading`, roughness 0,75–0,92.
@@ -105,6 +129,11 @@ O Remotion renderiza cada frame isolado, fora de ordem e em vários processos. P
 - [ ] Água dentro de bacia escavada, com margem de areia/terra úmida; roughness 0,1, opacity 0,85.
 - [ ] Luz de recorte atrás do diorama (0,6–1,0).
 - [ ] Toda casa/estrutura com ≥ 3 microdetalhes narrativos.
+- [ ] Personagem em plano médio/próximo com nariz facetado, sobrancelhas pela emoção e olhos/fendas.
+- [ ] Membros em 2 seções com articulação; túnica com cinto em relevo e barra larga; capa com volume e borda.
+- [ ] Metais com roughness 0,25–0,38 e metalness 0,75–0,88 (e reflexo); orgânicos 0,80–0,92.
+- [ ] Grupos com anti-clone (escala, cabeça, braços, arma diferentes).
+- [ ] Silhueta dos protagonistas legível (recorte + luminosidade); rostos na faixa central em 9:16.
 - [ ] Grande + médio + pequeno presentes no mesmo plano.
 - [ ] Todo objeto aterrado com `islandHeight` (afunde 0,02–0,08 para não "pousar" na quina).
 - [ ] Frustum da sombra cobre 100% do diorama (`extent` ≥ raio + altura das montanhas).
@@ -112,7 +141,8 @@ O Remotion renderiza cada frame isolado, fora de ordem e em vários processos. P
 - [ ] Sem `Math.random`, sem relógio; animação por `useCurrentFrame()`.
 - [ ] Still renderizado e conferido (enquadramento 9:16, sombra sem serrilhado, nada cortado).
 
-## 12. Limites (seja honesto com o usuário)
+## 13. Limites (seja honesto com o usuário)
 
-- **Personagens:** facetado puro em rosto e pele tende a ficar duro/"PS1". As regras acima valem para cenário e objetos; para personagens, pergunte ao usuário se quer facetado ou liso antes de aplicar.
+- **Personagens:** o usuário escolheu personagens facetados (§9). O resultado é estilizado "boneco de madeira"; não espere expressão facial fina nem tecido realista.
+- **Conflito de regras (decidido):** a versão-mestra pede Hemisphere com céu "claro/quente"; o §6 pede tons frios na Hemisphere quando o sol é quente. Os kits seguem o §6 (céu frio, sol quente), porque é o que cria o contraste térmico pedido nas duas versões. Se o usuário quiser o céu da Hemisphere quente, troque `sky` na paleta.
 - **Densidade:** cenário muito cheio (vielas com centenas de objetos) custa muito tempo de modelagem por código e de render. Prefira diorama compacto com poucos elementos bem compostos.
