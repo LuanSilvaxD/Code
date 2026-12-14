@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { ARMOR_SAUL, DAVI, Figure, GOLIAS, SAUL, israelite, philistine } from "./components/Biblical";
 import { usePose } from "./components/CameraController";
 import { PostFx3D } from "./components/PostFx3D";
-import { Banner, Dust, DustBurst, GodRays, Rock, Sheep, Shockwave, SkyDome, StoneShot, Stream, Tent, Terebinth, Terrain, groundY, streamZ } from "./components/Valley";
+import { Banner, Dust, DustBurst, GodRays, Rock, Sheep, Shockwave, SkyDome, StoneShot, Stream, Tent, Terebinth, Terrain, groundY } from "./components/Valley";
 import { FONT } from "./theme";
 import type { Vec3 } from "./utils/animation";
 
@@ -67,8 +67,8 @@ export const DaviSheet: React.FC = () => (
     <div style={{ display: "flex", gap: 12, marginTop: 14 }}>
       <Tile name="VALE DE ELÁ AO ENTARDECER" sub="Israel num morro, filisteus no outro, o riacho no meio · raios de sol e poeira" w={1250} h={640} pos={[-22, 9, -9]} target={[2, 1.2, 1]} fov={40} glow={0.7}
         scene={(f) => (<><Valley f={f} /><Figure f={f} look={GOLIAS} h={2.9} position={G(2, 4)} rotY={Math.PI - 0.2} props={{ spear: true, javelin: true, spearScale: 1.6 }} /><Figure f={f} look={DAVI} h={1.62} position={G(1, -3)} rotY={0.1} props={{ staff: true, bag: true }} pose={{ sling: Number.NaN }} /><GodRays from={[45, 14, -10]} to={[-5, 0, 2]} f={f} /><Dust f={f} center={[1, 0, 0]} R={10} /></>)} />
-      <Tile name="GOLIAS ≈ 2,9 M" sub="escamas de bronze, capacete com penacho, perneiras, dardo às costas, lança enorme (1 Sm 17:4-7)" w={618} h={640} pos={[3.2, 2.2, 7.2]} target={[0, 1.55, 0]} fov={36} glow={0.5}
-        scene={(f) => (<><Terrain /><Figure f={f} look={GOLIAS} h={2.9} position={G(0, 0)} rotY={0.45} props={{ spear: true, javelin: true, shield: true, spearScale: 1.6 }} pose={{ laugh: 0.6 }} /><Figure f={f} look={israelite(1)} position={G(1.25, 0.6)} rotY={-0.4} props={{ spear: true }} /></>)} />
+      <Tile name="GOLIAS ≈ 2,9 M" sub="escamas de bronze, penacho, perneiras, dardo às costas, lança enorme · o escudeiro vai à frente (1 Sm 17:4-7)" w={618} h={640} pos={[3.2, 2.2, 7.2]} target={[0, 1.55, 0]} fov={36} glow={0.5}
+        scene={(f) => (<><Terrain /><Figure f={f} look={GOLIAS} h={2.9} position={G(0, 0)} rotY={0.45} props={{ spear: true, javelin: true, spearScale: 1.6 }} pose={{ laugh: 0.6 }} /><Figure f={f} look={philistine(1)} position={G(-0.95, 0.9)} rotY={0.5} seed={3} props={{ shield: true }} /></>)} />
     </div>
     <div style={{ display: "flex", gap: 12, marginTop: 12 }}>
       <Tile name="DAVI · JOVEM PASTOR" sub="túnica simples, cabelo cacheado, cajado, bolsa e funda" w={470} h={520} pos={[1.6, 1.35, 3.1]} target={[0, 1.1, 0]} fov={34} glow={0.4}
@@ -81,8 +81,8 @@ export const DaviSheet: React.FC = () => (
         scene={(f) => (<><Terrain />{[0, 1, 2].map((i) => <Figure key={i} f={f} look={israelite(i)} position={G(-1.6 + i * 0.75, 0.2)} rotY={0.2} seed={i} props={{ spear: i !== 1, shield: true }} />)}{[0, 1, 2].map((i) => <Figure key={`p${i}`} f={f} look={philistine(i)} position={G(0.6 + i * 0.75, -0.2)} rotY={-0.2} seed={i + 9} props={{ spear: true, shield: i !== 2 }} />)}</>)} />
     </div>
     <div style={{ display: "flex", gap: 12, marginTop: 12 }}>
-      <Tile name="CINCO PEDRAS LISAS DO RIACHO" sub="1 Sm 17:40" w={630} h={430} pos={[1.8, 1.6, 3.4]} target={[0.5, -0.1, streamZ(0.5)]} fov={34} glow={0.6}
-        scene={(f) => (<><Terrain /><Stream f={f} from={-8} to={8} /></>)} />
+      <Tile name="ROSTOS DE PERTO" sub="Davi · Golias · Saul · israelita · filisteu" w={630} h={430} pos={[0, 1.66, 2.5]} target={[0, 1.55, 0]} fov={32} glow={0.3}
+        scene={(f) => (<><Terrain /><group position={[-0.62, 0, 0]}><Figure f={f} look={DAVI} h={1.72} rotY={0.25} /></group><group position={[-0.05, -1.38, -0.4]}><Figure f={f} look={GOLIAS} h={2.9} rotY={0} pose={{ laugh: 0.5 }} /></group><group position={[0.6, -0.15, 0]}><Figure f={f} look={SAUL} h={1.9} rotY={-0.25} /></group><group position={[-1.12, 0, -0.3]}><Figure f={f} look={israelite(0)} rotY={0.35} /></group><group position={[1.12, 0, -0.3]}><Figure f={f} look={philistine(1)} rotY={-0.35} /></group></>)} />
       <Tile name="EFEITOS DO GOLPE" sub="rastro da pedra · onda de choque · poeira da queda" w={630} h={430} pos={[4.5, 2.2, 6]} target={[0.5, 1.4, 0]} fov={40} glow={1}
         scene={(f) => (<><Terrain /><StoneShot t={0.7} from={[-3, 1.6, 2]} to={[1.2, 2.6, 0]} /><Shockwave t={0.35} at={[1.2, 2.7, 0.1]} face={[0, 0.6, 0]} /><DustBurst t={0.35} at={G(1.5, -0.6)} /><Figure f={f} look={GOLIAS} h={2.9} position={G(1.5, -0.6)} rotY={-1.0} pose={{ fall: 0.45, armR: [-1.2, 0.6], armL: [-1.0, -0.6] }} props={{ javelin: true }} /></>)} />
       <div style={{ width: 590, height: 430, position: "relative", background: "linear-gradient(180deg,#2a1c3a 0%,#c8703a 70%,#f0a85a 100%)", outline: "1px solid rgba(232,192,120,0.4)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: FONT }}>
