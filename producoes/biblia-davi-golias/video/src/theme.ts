@@ -23,7 +23,7 @@ export const PALETTE = {
   warning: "#f8c815",
   // Interface
   text: "#ffffff",
-  outline: "#0a1420",
+  outline: "#140c08",
   accent: "#53d6ff",
   // Mundo (exemplo — troque pelo tema)
   ground: "#c9b46c",
@@ -31,7 +31,7 @@ export const PALETTE = {
   subject: "#25b4dc",
   metal: "#a2abb5",
   // maquete premium Fenda Umbra: pedestal em sombra arroxeada + fio de luz roxa (BrandPedestal)
-  pedestal: "#171222",
+  pedestal: "#1c120c",
 } as const;
 
 /** Acabamento levemente fosco para todo o diorama. */
@@ -45,7 +45,7 @@ export const LIGHTING = {
   hemisphere: { sky: "#f4efff", ground: "#2a2038", intensity: 1.0 },
   key: { position: [9, 16, 12] as [number, number, number], intensity: 2.6, color: "#fff2e2" },
   fill: { position: [-12, 6, 8] as [number, number, number], intensity: 0.6, color: "#d9ccff" },
-  rim: { position: [-4, 8, -12] as [number, number, number], intensity: 1.2, color: "#a78bfa" },
+  rim: { position: [-4, 8, -12] as [number, number, number], intensity: 1.2, color: "#ffd6a0" },
   shadowMapSize: 2048,
 } as const;
 
@@ -72,11 +72,11 @@ export const SKY = {
  * o "tint" dá o clima do tema sem perder a identidade (padrão roxo da marca #2a1d48; oceano #182a4e,
  * história #2e1f3a, espaço #1f1a4d, natureza #1b2e33, tecnologia #16244a). "sky": céu/subsolo (cenas ao ar livre).
  */
-export const BACKDROP = { mode: "studio" as "studio" | "sky", tint: "#16244a", halo: "#b9a3ff" };
+export const BACKDROP = { mode: "studio" as "studio" | "sky", tint: "#3a2414", halo: "#ffcf8a" };
 
 /** Cores das palavras-chave nas legendas (as demais palavras ficam brancas). */
 export const KEYWORD_COLOR: Record<string, string> = {};
-// palavras-chave em lavanda-roxo da marca (legível com o contorno escuro); cápsula de palavra-chave usa texto escuro
+// palavras-chave em dourado (Bíblia em 3D); cápsula de palavra-chave usa texto escuro
 export const KEYWORD_DEFAULT = "#ffc53d"; // dourado da marca Bíblia em 3D
 
 /**

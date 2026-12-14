@@ -42,8 +42,8 @@ export const Soundtrack: React.FC = () => (
     {BRAND_SFX ? (
       <>
         {OPENING === "fenda" ? <Audio name="Marca · fenda abre" src={staticFile("audio/sfx/fenda-open.wav")} volume={0.3} /> : null}
-        <Sequence name="Marca · fenda fecha" from={DURATION - f(OUTRO_SECONDS)} layout="none">
-          <Audio src={staticFile("audio/sfx/fenda-close.wav")} volume={0.34} />
+        <Sequence name="Marca · luz do encerramento" from={DURATION - f(OUTRO_SECONDS)} layout="none">
+          <Audio src={staticFile("audio/sfx/shimmer.wav")} volume={0.3} />
         </Sequence>
         {HAS_CTA ? (
           <Sequence name="Marca · chamada falada" from={DURATION - f(OUTRO_SECONDS) + f(CTA_OFFSET)} layout="none">
