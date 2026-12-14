@@ -98,4 +98,4 @@ export const POST = {
 } as const;
 
 /** Legenda: "pill" = palavra falada numa cápsula colorida (estilo Shorts); "color" = só muda a cor. */
-export const CAPTION_STYLE = { active: "pill" as "pill" | "color", pillColor: "#e8a23a", pillText: "#1a0f08" }; // dourado da marca
+export const CAPTION_STYLE = { active: "color" as "pill" | "color", pillColor: "#e8a23a", pillText: "#1a0f08" }; // dourado da marca

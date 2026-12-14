@@ -221,7 +221,9 @@ export const philistine = (i: number): Look => ({
 
 const ISRAEL_Z = 7.6, PHIL_Z = -7.8;
 
-export const ElahWorld: React.FC<{ armies?: boolean; camps?: boolean }> = ({ armies = true, camps = true }) => {
+const cl = (x: number) => Math.min(1, Math.max(0, x));
+export const ElahWorld: React.FC<{ armies?: boolean; camps?: boolean; cheer?: number; flee?: number }> = ({ armies = true, camps = true, cheer = 0, flee = 0 }) => {
+  const frame = useCurrentFrame();
   const trees = useMemo(() => [[-10.5, 3.5, 1], [9.5, 3.0, 2], [-6, -3.4, 3], [11.2, -3.8, 4], [5.5, 4.2, 5], [-12, -2, 6]] as const, []);
   const rocks = useMemo(() => {
     const r = rng(77);
@@ -262,13 +264,21 @@ export const ElahWorld: React.FC<{ armies?: boolean; camps?: boolean }> = ({ arm
             const v = crowdVariant(i);
             const row = Math.floor(i / 8), col = i % 8;
             const x = -3.6 + col * 0.95 + (row % 2) * 0.45 + ((i * 13) % 5) * 0.05, z = ISRAEL_Z - 3.0 + row * 0.85;
-            return <Character key={`i${i}`} look={israelite(i)} pose={v.pose} seed={i + 100} scale={v.scale} rotation={Math.PI + v.rotation} position={G(x, z, 0.02)} emotion={i % 4 === 0 ? "medo" : "neutro"} />;
+            const c = cl(cheer * 1.8 - (i % 5) * 0.15);
+            const pose = c > 0 ? { ...v.pose, shoulderL: [v.pose.shoulderL![0] + (2.7 - v.pose.shoulderL![0]) * c, -0.4] as [number, number], shoulderR: [v.pose.shoulderR![0] + (2.7 - v.pose.shoulderR![0]) * c, 0.4] as [number, number], elbowL: 0.25, elbowR: 0.25 } : v.pose;
+            const hop = c > 0 ? Math.max(0, Math.sin(frame * 0.45 + i * 1.3)) * 0.12 * c : 0;
+            const gp = G(x, z, 0.02);
+            return <Character key={`i${i}`} look={israelite(i)} pose={pose} seed={i + 100} scale={v.scale} rotation={Math.PI + v.rotation} position={[gp[0], gp[1] + hop, gp[2]]} emotion={c > 0.3 ? "surpresa" : i % 4 === 0 ? "medo" : "neutro"} />;
           })}
           {Array.from({ length: 24 }, (_, i) => {
             const v = crowdVariant(i + 40);
             const row = Math.floor(i / 8), col = i % 8;
             const x = -3.2 + col * 0.95 + (row % 2) * 0.45 + ((i * 7) % 5) * 0.05, z = PHIL_Z + 3.0 - row * 0.85;
-            return <Character key={`p${i}`} look={philistine(i)} pose={v.pose} seed={i + 200} scale={v.scale} rotation={v.rotation} position={G(x, z, 0.02)} emotion={i % 3 === 0 ? "raiva" : "neutro"} />;
+            const fl = cl(flee * 1.5 - (i % 4) * 0.1);
+            const zz = z - fl * fl * 3.2 * (1 + (i % 3) * 0.25);
+            const run = fl > 0 ? Math.sin(frame * 0.6 + i) : 0;
+            const pose = fl > 0 ? { ...v.pose, hipL: run * 0.6, hipR: -run * 0.6, kneeL: Math.max(0, -run) * 0.8, kneeR: Math.max(0, run) * 0.8, shoulderL: [-run * 0.6, 0.15] as [number, number], shoulderR: [run * 0.6, -0.15] as [number, number] } : v.pose;
+            return <Character key={`p${i}`} look={philistine(i)} pose={pose} seed={i + 200} scale={v.scale} rotation={v.rotation + Math.PI * Math.min(1, fl * 3)} position={G(x, zz, 0.02)} emotion={fl > 0 ? "medo" : i % 3 === 0 ? "raiva" : "neutro"} />;
           })}
         </>
       )}

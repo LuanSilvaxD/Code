@@ -1,29 +1,28 @@
-import { ThreeCanvas } from "@remotion/three";
-import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { Soundtrack } from "./audio/Soundtrack";
 import { AnimatedCaptions } from "./components/AnimatedCaptions";
-import { Background } from "./components/Background";
 import { BrandIntro, BrandOutro } from "./components/Brand";
 import { CornerBug, HookText, SeriesTag } from "./components/Hook2D";
 import { LikeSubscribe } from "./components/LikeSubscribe";
 import { HOOK, OPENING } from "./opening";
-import { CameraController } from "./components/CameraController";
-import { DaviOverlay } from "./scenes/DaviOverlay";
+import { ShotOverlay, ShotsCanvas, useShake } from "./v2/Shots";
 import { PostFx, ProgressBar, Scrims } from "./components/PostFx";
-import { PostFx3D } from "./components/PostFx3D";
 import { ScreenFxOverlay, useScreenFx } from "./components/ScreenFx";
 import { BadgeLayer } from "./components/TechnicalBadge";
-import { World } from "./components/World";
 import { scenes, track } from "./data/scenes";
 
 import type { SceneModule } from "./scenes/types";
-import { CAMERA, POST } from "./theme";
 
 // Orquestra o vídeo a partir do array tipado de cenas (src/data/scenes.ts):
 // um único canvas 3D com o cenário persistente + extras 3D de cada cena,
 // e por cima as camadas 2D de cada cena (rótulos, tela dividida), badges, legendas e áudio.
 
 const MODULES: Record<string, SceneModule> = {};
+
+const ShakeWrap: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const tr = useShake();
+  return <AbsoluteFill style={{ transform: tr }}>{children}</AbsoluteFill>;
+};
 
 const FadeOut: React.FC = () => {
   const frame = useCurrentFrame();
@@ -46,26 +45,12 @@ const OpeningHook: React.FC = () => {
 };
 
 export const MainSequence: React.FC = () => {
-  const { width, height } = useVideoConfig();
   const screen = useScreenFx();
   return (
     <AbsoluteFill style={{ backgroundColor: "#0e2036" }}>
       {/* fundo + 3D recebem os efeitos de tela (tremor, punch, chicote, rebobinar, dessaturação) */}
       <AbsoluteFill style={screen.style}>
-      <Background />
-      <ThreeCanvas width={width} height={height} gl={{ antialias: true }} shadows="percentage" flat camera={{ fov: CAMERA.fov, near: CAMERA.near, far: CAMERA.far, position: [8, 6, 30] }}>
-        <CameraController />
-        <World />
-        {scenes.map((sc) => {
-          const Stage = MODULES[sc.id]?.Stage;
-          return Stage ? (
-            <Sequence key={sc.id} name={`3D · ${sc.id}`} from={sc.startFrame} durationInFrames={sc.durationInFrames} layout="none">
-              <Stage scene={sc} />
-            </Sequence>
-          ) : null;
-        })}
-        {POST.bloom > 0 ? <PostFx3D bloom={POST.bloom} /> : null}
-      </ThreeCanvas>
+      <ShakeWrap><ShotsCanvas /></ShakeWrap>
       </AbsoluteFill>
       <Scrims />
       <ScreenFxOverlay />
@@ -79,7 +64,7 @@ export const MainSequence: React.FC = () => {
         );
       })}
 
-      <DaviOverlay />
+      <ShotOverlay />
       <PostFx />
       <AnimatedCaptions />
       <ProgressBar />
